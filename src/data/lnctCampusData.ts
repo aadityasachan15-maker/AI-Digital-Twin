@@ -10,7 +10,8 @@ import type {
   RoomScheduleIoTRecord,
   FloorSectionRoom,
   RGPVTimetableRecord,
-  RGPVPaperPredictionRecord
+  RGPVPaperPredictionRecord,
+  BranchBuildingMapping
 } from '../types/campus.ts';
 
 // LNCT Bhopal Raisen Road Campus (Kalchuri Nagar, Bhopal, MP 462022)
@@ -19,7 +20,7 @@ export const LNCT_CAMPUS_CENTER = { lat: 23.2515, lng: 77.5245 };
 export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
   {
     id: 'lnct-main',
-    name: 'LNCT Main Building',
+    name: 'LNCT Block (Main Building)',
     hindiName: 'एलएनसीटी मुख्य भवन',
     code: 'LNCT-M',
     category: 'academic',
@@ -27,8 +28,8 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     floors: 6,
     hasRoofChhatt: true,
     sectionsPerFloor: 10,
-    branches: ['CSE', 'CSE-AIML', 'AIDS', 'EC', 'EC Advance', 'EEE', 'Electrical', 'Mechanical'],
-    specialFacilities: ['Admin & Principal Office', 'Kalchuri Seminar Hall', 'Core EC/EEE/Mech Labs', 'Rooftop Chhatt Solar Array'],
+    branches: ['CSE', 'CSE-AIML', 'AIDS', 'EC', 'EC-ACT', 'EE (Main Only)', 'EX (Main Only)', 'ME (Main Only)'],
+    specialFacilities: ['Admin & Principal Office', 'Central Seminar Hall', 'Core ME/EE/EX/EC-ACT Labs', 'Rooftop Chhatt Solar Array'],
     gps: { lat: 23.25205, lng: 77.52405 },
     coordinates: { x: 110, y: 150, width: 150, height: 110, depth: 48 },
     activeSensors: 78,
@@ -38,8 +39,8 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 24.0,
     co2Ppm: 690,
     healthStatus: 'nominal',
-    description: 'Primary 6-floor (+ Chhatt) flagship building housing EC, EC Advance, EEE, Electrical, Mechanical, CSE, CSE-AIML & AIDS departments with G1-G10 through F5-1 to F5-10 sections.',
-    keyLabsOrRooms: ['G1-G10 Admin & Mech/EEE Labs', 'F1-1 to F1-10 EC & EC Advance', 'F2-1 to F2-10 CSE & Electrical', 'F3-1 to F3-10 CSE-AIML & AIDS', 'F4/F5 Lecture Halls + Roof Solar Chhatt'],
+    description: 'Primary 6-floor (+ Chhatt) LNCT Main Building hosting branches CSE, CSE-AIML, AIDS, EC, EC-ACT, and exclusive core branches ME, EE & EX (only in LNCT Main).',
+    keyLabsOrRooms: ['G1-G10 Admin & ME / EE / EX Heavy Labs', 'F1-1 to F1-10 EC & EC-ACT Labs', 'F2-1 to F2-10 CSE, EE & EX Sections', 'F3-1 to F3-10 CSE-AIML & AIDS Sections', 'F4/F5 Lecture Halls + Roof Solar Chhatt'],
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
   {
@@ -127,7 +128,7 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     floors: 6,
     hasRoofChhatt: true,
     sectionsPerFloor: 10,
-    branches: ['EC', 'CSE', 'AIML', 'CSE-Cyber Security (Exclusive)'],
+    branches: ['CSE', 'CSE-AIML', 'CSE-CY (LNCT&S Only)', 'EC'],
     specialFacilities: ['Cyber Forensics & SOC Lab', 'EC VLSI Workbench', '6 Floors G1-F5_10'],
     gps: { lat: 23.25190, lng: 77.52610 },
     coordinates: { x: 445, y: 155, width: 125, height: 95, depth: 48 },
@@ -138,13 +139,13 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 24.4,
     co2Ppm: 660,
     healthStatus: 'nominal',
-    description: '6-floor (+ Chhatt) LNCT&S Old Block housing EC, CSE, AIML, and the exclusive CSE-Cyber Security labs (offered only in LNCT&S).',
-    keyLabsOrRooms: ['G1-G10 EC & Basic Science Labs', 'F1-1 to F1-10 CSE Lecture Sections', 'F2-1 to F2-10 CSE-Cyber Security Exclusive Labs', 'F3-F5 AIML & Seminar Halls'],
+    description: '6-floor (+ Chhatt) LNCT&S Old Block housing branches CSE, CSE-AIML, EC, and exclusive CSE-CY (Cyber Security). Note: AIDS, ME, EE & EX are not in LNCT&S.',
+    keyLabsOrRooms: ['G1-G10 EC & Basic Science Labs', 'F1-1 to F1-10 CSE Lecture Sections', 'F2-1 to F2-10 CSE-CY Exclusive Labs', 'F3-F5 CSE-AIML & Seminar Halls'],
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
   {
     id: 'lncts-new',
-    name: 'LNCT&S New Block',
+    name: 'LNCT&S Block (New Block)',
     hindiName: 'एलएनसीटीएंडएस नया भवन',
     code: 'LNCTS-N',
     category: 'academic',
@@ -152,7 +153,7 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     floors: 6,
     hasRoofChhatt: true,
     sectionsPerFloor: 10,
-    branches: ['CSE', 'AIML', 'CSE-Cyber Security (Exclusive)', 'EC'],
+    branches: ['CSE', 'CSE-AIML', 'CSE-CY (LNCT&S Only)', 'EC'],
     specialFacilities: ['Ethical Hacking & Penetration Testing Lab', 'Smart Auditorium Wing', '6 Floors G1-F5_10'],
     gps: { lat: 23.25130, lng: 77.52620 },
     coordinates: { x: 450, y: 280, width: 125, height: 95, depth: 48 },
@@ -163,8 +164,8 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 23.6,
     co2Ppm: 645,
     healthStatus: 'nominal',
-    description: 'Modern 6-floor (+ Chhatt) LNCT&S New Block expanding CSE, AIML, EC, and exclusive CSE-Cyber Security academic batches.',
-    keyLabsOrRooms: ['G1-G10 Cyber Security & Placement Cell', 'F1-1 to F1-10 CSE-Cyber Security Classrooms', 'F2-1 to F2-10 AIML Smart Classrooms', 'F3-F5 EC & Project Incubation Halls'],
+    description: 'Modern 6-floor (+ Chhatt) LNCT&S New Block expanding CSE, CSE-AIML, EC, and exclusive CSE-CY batches. Note: AIDS is NOT offered in LNCT&S.',
+    keyLabsOrRooms: ['G1-G10 CSE-CY & Placement Cell', 'F1-1 to F1-10 CSE-CY Classrooms', 'F2-1 to F2-10 CSE-AIML Smart Classrooms', 'F3-F5 EC & Project Incubation Halls'],
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
   {
@@ -177,7 +178,7 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     floors: 6,
     hasRoofChhatt: true,
     sectionsPerFloor: 10,
-    branches: ['CSE', 'CSE-AIML', 'CSE-DS (Data Science)'],
+    branches: ['CSE', 'CSE-AIML', 'CSE-DS'],
     specialFacilities: ['Big Data & Hadoop Analytics Lab', 'CSE-DS Visualization Studio', '6 Floors G1-F5_10'],
     gps: { lat: 23.25060, lng: 77.52510 },
     coordinates: { x: 280, y: 390, width: 135, height: 95, depth: 48 },
@@ -188,13 +189,13 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 23.9,
     co2Ppm: 635,
     healthStatus: 'nominal',
-    description: '6-floor (+ Chhatt) LNCTE Excellence Building specializing in CSE, CSE-AIML, and CSE-Data Science (CSE-DS) with 10 sections per floor.',
+    description: '6-floor (+ Chhatt) LNCTE Excellence Building hosting CSE, CSE-AIML, and CSE-DS (Data Science) branches with 10 sections per floor.',
     keyLabsOrRooms: ['G1-G10 CSE-DS Analytics Hub', 'F1-1 to F1-10 CSE Core Classrooms', 'F2-1 to F2-10 CSE-AIML Computing Labs', 'F3-F5 CSE-DS & RGPV Exam Halls'],
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
   {
     id: 'lnctu-building',
-    name: 'LNCTU Building (LNCT University Wing)',
+    name: 'LNCTU Building (LNCT University Main)',
     hindiName: 'एलएनसीटी विश्वविद्यालय भवन',
     code: 'LNCTU',
     category: 'academic',
@@ -202,7 +203,7 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     floors: 6,
     hasRoofChhatt: true,
     sectionsPerFloor: 10,
-    branches: ['University Engineering', 'BCA / MCA', 'Management & Research'],
+    branches: ['LNCTU Computing & Engineering', 'BCA / MCA', 'Management & Research'],
     specialFacilities: ['Central University Innovation Hall', 'Moot & Research Labs', '6 Floors G1-F5_10'],
     gps: { lat: 23.25055, lng: 77.52625 },
     coordinates: { x: 445, y: 400, width: 130, height: 95, depth: 48 },
@@ -213,8 +214,33 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 24.2,
     co2Ppm: 595,
     healthStatus: 'nominal',
-    description: '6-floor (+ Chhatt) LNCTU academic block on Raisen Road housing university engineering, computing, and research divisions.',
+    description: '6-floor (+ Chhatt) LNCTU main university academic building on Raisen Road housing university computing, engineering, and management schools.',
     keyLabsOrRooms: ['G1-G10 University Reception & Studios', 'F1-1 to F1-10 School of Computing', 'F2-F5 Lecture Suites & Research Labs'],
+    relays: { acOn: true, lightsOn: true, autoControl: true }
+  },
+  {
+    id: 'lnctu-agriculture',
+    name: 'LNCTU B.Sc Agriculture Building',
+    hindiName: 'एलएनसीटीयू कृषि विज्ञान भवन (B.Sc Agriculture)',
+    code: 'LNCTU-AG',
+    category: 'academic',
+    areaSqm: 7600,
+    floors: 4,
+    hasRoofChhatt: true,
+    sectionsPerFloor: 8,
+    branches: ['B.Sc (Hons.) Agriculture (LNCTU)', 'Agronomy & Soil Science', 'Horticulture & Agro-IoT'],
+    specialFacilities: ['Soil Testing & Microbiology Lab', 'Plant Pathology Lab', 'Polyhouse & Smart Irrigation Sensor Plot', 'Rooftop Agro-Weather Station'],
+    gps: { lat: 23.24985, lng: 77.52640 },
+    coordinates: { x: 455, y: 505, width: 120, height: 85, depth: 32 },
+    activeSensors: 36,
+    currentOccupancy: 380,
+    maxCapacity: 640,
+    powerDrawKw: 54.8,
+    temperatureC: 25.2,
+    co2Ppm: 515,
+    healthStatus: 'nominal',
+    description: 'Dedicated LNCTU School of Agriculture physical building on Raisen Road campus for B.Sc (Hons.) Agriculture classes, Soil Science, Agronomy labs, and smart irrigation polyhouse plots.',
+    keyLabsOrRooms: ['G1-G8 Soil Science & Plant Pathology Labs', 'F1-1 to F1-8 Agronomy & Entomology Classrooms', 'F2-F3 Horticulture & Seed Technology Studios', 'Adjacent Experimental Crop & Drip IoT Field'],
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
   {
@@ -243,6 +269,31 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
   {
+    id: 'aryabhatta-auditorium',
+    name: 'Aryabhatta Auditorium (Behind Bus Stand)',
+    hindiName: 'आर्यभट्ट सभागार (बस स्टैंड के पीछे)',
+    code: 'AUD-ARYA',
+    category: 'facility',
+    areaSqm: 3600,
+    floors: 2,
+    hasRoofChhatt: true,
+    sectionsPerFloor: 4,
+    branches: ['All LNCT Group Branches (Seminars, Placements & RGPV Convocation)'],
+    specialFacilities: ['1,200-Seat Acoustic Main Hall', 'Dolby AV & Projection Booth', 'Centralized 120 TR AHU Chiller', 'Pre-Placement & Minor Project Expo Stage'],
+    gps: { lat: 23.25085, lng: 77.52725 },
+    coordinates: { x: 605, y: 265, width: 115, height: 85, depth: 24 },
+    activeSensors: 28,
+    currentOccupancy: 340,
+    maxCapacity: 1200,
+    powerDrawKw: 74.5,
+    temperatureC: 22.4,
+    co2Ppm: 615,
+    healthStatus: 'nominal',
+    description: 'Flagship 1,200-seat Aryabhatta Auditorium positioned directly behind the LNCT Bus Stand & College Bus Parking Yard for campus placements, technical seminars, and RGPV project expos.',
+    keyLabsOrRooms: ['G1 Main Acoustic Seating Bowl', 'G2 Stage & AV Control Console', 'G3 Pre-Function Lobby (Bus Stand Side)', 'G4 Balcony Wing & AHU Plant'],
+    relays: { acOn: true, lightsOn: true, autoControl: true }
+  },
+  {
     id: 'lnct-main-canteen',
     name: 'LNCT Main Canteen & Student Plaza',
     hindiName: 'एलएनसीटी मुख्य कैंटीन',
@@ -263,7 +314,7 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 26.5,
     co2Ppm: 780,
     healthStatus: 'nominal',
-    description: 'Central campus dining and break-hour gathering plaza experiencing massive 12:30 PM – 02:00 PM footfall spikes between CV Raman, Main Building, and LNCTE.',
+    description: 'Central campus dining and break-hour gathering plaza experiencing massive 12:30 PM – 02:00 PM footfall spikes between Sir CV Raman Block, LNCT Main Building, and LNCTE.',
     keyLabsOrRooms: ['Main Counter Queue Zone', 'Indoor Dining Hall', 'Outdoor Plaza Seating', 'Kitchen Cold Room'],
     relays: { acOn: true, lightsOn: true, autoControl: true }
   },
@@ -280,7 +331,7 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     branches: ['Campus Microgrid Infrastructure'],
     specialFacilities: ['1250 kVA Transformer T-01', '500 kVA Cummins DG', 'Sungrow Solar String Inverters', 'Kirloskar Booster Pumps'],
     gps: { lat: 23.25195, lng: 77.52705 },
-    coordinates: { x: 600, y: 170, width: 105, height: 85, depth: 16 },
+    coordinates: { x: 600, y: 155, width: 105, height: 85, depth: 16 },
     activeSensors: 48,
     currentOccupancy: 10,
     maxCapacity: 25,
@@ -288,46 +339,160 @@ export const LNCT_CAMPUS_BLOCKS: CampusBlock[] = [
     temperatureC: 37.8,
     co2Ppm: 455,
     healthStatus: 'warning',
-    description: 'Central campus power substation distributing 11kV/415V power across all 10 LNCT buildings alongside rooftop solar aggregation.',
+    description: 'Central campus power substation distributing 11kV/415V power across all 14 LNCT Raisen Road buildings alongside rooftop solar aggregation.',
     keyLabsOrRooms: ['Transformer Yard T-01', 'HT Switchgear Room', 'Solar Inverter Bank', 'Booster Water Pump House'],
     relays: { acOn: true, lightsOn: true, autoControl: false }
   },
   {
     id: 'raisen-main-gate',
-    name: 'Raisen Road Main Gate & Bus Fleet Depot',
-    hindiName: 'रायसेन रोड मुख्य प्रवेश द्वार',
-    code: 'GATE-1',
+    name: 'LNCT Bus Stand & Raisen Road Main Gate',
+    hindiName: 'एलएनसीटी बस स्टैंड एवं मुख्य प्रवेश द्वार',
+    code: 'BUS-GATE',
     category: 'facility',
-    areaSqm: 4200,
+    areaSqm: 4600,
     floors: 1,
     hasRoofChhatt: false,
     sectionsPerFloor: 4,
-    branches: ['Campus Entry & Transport'],
-    specialFacilities: ['ANPR Entry Gate', 'RFID Student Turnstiles', '65+ College Bus Bay'],
-    gps: { lat: 23.25060, lng: 77.52715 },
-    coordinates: { x: 600, y: 340, width: 105, height: 100, depth: 14 },
+    branches: ['Campus Bus Parking Yard & Entry'],
+    specialFacilities: ['65+ College Bus Parking Yard', 'ANPR Entry Gate', 'RFID Student Turnstiles', 'Direct Walkway to Aryabhatta Auditorium'],
+    gps: { lat: 23.25015, lng: 77.52720 },
+    coordinates: { x: 605, y: 380, width: 115, height: 100, depth: 14 },
     activeSensors: 22,
-    currentOccupancy: 95,
+    currentOccupancy: 115,
     maxCapacity: 450,
     powerDrawKw: 14.2,
     temperatureC: 28.0,
     co2Ppm: 470,
     healthStatus: 'nominal',
-    description: 'Primary Raisen Road entrance monitoring morning student bus arrivals (08:30–09:30 AM) and afternoon departures.',
-    keyLabsOrRooms: ['Security Command Post', 'RFID Pedestrian Turnstiles', 'LNCT Bus Parking Yard', 'Visitor Desk'],
+    description: 'Primary Raisen Road entrance and LNCT College Bus Parking Yard positioned directly in front of Aryabhatta Auditorium, tracking morning bus arrivals (08:30–09:30 AM) and afternoon departures.',
+    keyLabsOrRooms: ['LNCT Bus Parking Yard (Bays 1-65)', 'Security Command Post', 'RFID Pedestrian Turnstiles', 'Visitor Desk'],
     relays: { acOn: true, lightsOn: true, autoControl: false }
   }
 ];
 
-// Generate all 6-floor x 10-section rooms (G1..G10, F1-1..F1-10 ... F5-1..F5-10 + Roof Chhatt)
+// Strict Separation: Academic Branches Directory (Branches are NOT physical buildings/blocks)
+export const LNCT_BRANCH_DIRECTORY: BranchBuildingMapping[] = [
+  {
+    branchCode: 'CSE',
+    branchFullName: 'Computer Science & Engineering',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lnct-main', 'lncts-old', 'lncts-new', 'lncte-building', 'charles-babbage-it'],
+    hostedBuildingNames: 'LNCT Block (Main), LNCT&S Old & New Blocks, LNCTE Building, IT Building (Labs)',
+    exclusivityRule: 'Multi-College Core Branch',
+    floorNotes: 'Floors F1–F4 across LNCT Main, LNCT&S & LNCTE + practicals in Charles Babbage IT'
+  },
+  {
+    branchCode: 'CSE-AIML',
+    branchFullName: 'Computer Science & Engg. (AI & Machine Learning)',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['cv-raman-block', 'lnct-main', 'lncts-old', 'lncts-new', 'lncte-building'],
+    hostedBuildingNames: 'Sir CV Raman Block (2nd & 3rd Yr), LNCT Main, LNCT&S Old & New, LNCTE',
+    exclusivityRule: '2nd & 3rd Yr LNCT batches in Sir CV Raman Block',
+    floorNotes: 'Sir CV Raman Block F2 (2nd Yr) & F3 (3rd Yr), plus LNCT Main/LNCT&S/LNCTE sections'
+  },
+  {
+    branchCode: 'AIDS',
+    branchFullName: 'Artificial Intelligence & Data Science',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['cv-raman-block', 'lnct-main'],
+    hostedBuildingNames: 'Sir CV Raman Block (2nd & 3rd Yr), LNCT Block (Main)',
+    exclusivityRule: 'NOT in LNCT&S (Only LNCT Main & Sir CV Raman Block)',
+    floorNotes: 'Sir CV Raman Block F2-1..F2-5 (2nd Yr AIDS) & F3-1..F3-5 (3rd Yr CSE-AIDS)'
+  },
+  {
+    branchCode: 'CSE-CY',
+    branchFullName: 'Computer Science & Engg. (Cyber Security)',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lncts-old', 'lncts-new'],
+    hostedBuildingNames: 'LNCT&S Old Block & LNCT&S New Block ONLY',
+    exclusivityRule: 'Exclusive to LNCT&S Buildings Only',
+    floorNotes: 'LNCT&S F1 & F2 dedicated Cyber Security & SOC Lab sections'
+  },
+  {
+    branchCode: 'CSE-DS',
+    branchFullName: 'Computer Science & Engg. (Data Science)',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lncte-building'],
+    hostedBuildingNames: 'LNCTE Building (Excellence)',
+    exclusivityRule: 'Primary Wing in LNCTE Building',
+    floorNotes: 'LNCTE G1–G10 Analytics Hub & F3–F5 Data Science classrooms'
+  },
+  {
+    branchCode: 'EC',
+    branchFullName: 'Electronics & Communication Engineering',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lnct-main', 'lncts-old', 'lncts-new'],
+    hostedBuildingNames: 'LNCT Block (Main), LNCT&S Old & New Blocks',
+    exclusivityRule: 'LNCT Main & LNCT&S Only',
+    floorNotes: 'LNCT Main F1-1..F1-6 & LNCT&S Old Ground/F3 VLSI & Microprocessor labs'
+  },
+  {
+    branchCode: 'EC-ACT',
+    branchFullName: 'Electronics & Comm. (Advanced Communication Technology)',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lnct-main'],
+    hostedBuildingNames: 'LNCT Block (Main Building)',
+    exclusivityRule: 'Hosted in LNCT Main Building',
+    floorNotes: 'LNCT Main F1-7..F1-10 RF, 5G & Embedded IoT Labs'
+  },
+  {
+    branchCode: 'EE',
+    branchFullName: 'Electrical Engineering',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lnct-main'],
+    hostedBuildingNames: 'LNCT Block (Main Building) ONLY',
+    exclusivityRule: 'Exclusive to LNCT Main Building Only',
+    floorNotes: 'LNCT Main Ground & F2 High-Voltage / Machines Labs'
+  },
+  {
+    branchCode: 'EX',
+    branchFullName: 'Electrical & Electronics Engineering',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lnct-main'],
+    hostedBuildingNames: 'LNCT Block (Main Building) ONLY',
+    exclusivityRule: 'Exclusive to LNCT Main Building Only',
+    floorNotes: 'LNCT Main G5–G8 Power Electronics & Microgrid Labs + F2 Sections'
+  },
+  {
+    branchCode: 'ME',
+    branchFullName: 'Mechanical Engineering',
+    degreeType: 'B.Tech (RGPV)',
+    hostedBuildingIds: ['lnct-main'],
+    hostedBuildingNames: 'LNCT Block (Main Building) ONLY',
+    exclusivityRule: 'Exclusive to LNCT Main Building Only',
+    floorNotes: 'LNCT Main G1–G4 Thermal/Fluid/CAD Workshops & F4 Sections'
+  },
+  {
+    branchCode: 'B.Pharm / M.Pharm',
+    branchFullName: 'Bachelor & Master of Pharmacy',
+    degreeType: 'Pharmacy (RGPV/PCI)',
+    hostedBuildingIds: ['lncp-pharmacy'],
+    hostedBuildingNames: 'LNCP (Lakshmi Narain College of Pharmacy)',
+    exclusivityRule: 'Dedicated LNCP Building',
+    floorNotes: 'LNCP G1–F5 Pharmaceutics, Pharmacology & HPLC Analytical Labs'
+  },
+  {
+    branchCode: 'B.Sc Agriculture',
+    branchFullName: 'B.Sc (Hons.) Agriculture',
+    degreeType: 'University (LNCTU)',
+    hostedBuildingIds: ['lnctu-agriculture'],
+    hostedBuildingNames: 'LNCTU B.Sc Agriculture Building',
+    exclusivityRule: 'Dedicated LNCTU Agriculture Building',
+    floorNotes: 'LNCTU-AG G1–F3 Soil Science, Agronomy, Horticulture Labs & Experimental Field'
+  }
+];
+
+// Generate all physical floor x section rooms (G1..G10, F1-1..F1-10 ... F5-1..F5-10 + Roof Chhatt)
 export function generateAllFloorSectionsDataset(): FloorSectionRoom[] {
-  const floors: ('G' | 'F1' | 'F2' | 'F3' | 'F4' | 'F5')[] = ['G', 'F1', 'F2', 'F3', 'F4', 'F5'];
+  const floors6: ('G' | 'F1' | 'F2' | 'F3' | 'F4' | 'F5')[] = ['G', 'F1', 'F2', 'F3', 'F4', 'F5'];
+  const floors4: ('G' | 'F1' | 'F2' | 'F3')[] = ['G', 'F1', 'F2', 'F3'];
   const rooms: FloorSectionRoom[] = [];
 
   for (const blk of LNCT_CAMPUS_BLOCKS) {
-    if (blk.floors >= 6) {
-      for (const fl of floors) {
-        for (let s = 1; s <= 10; s++) {
+    if (blk.floors >= 4) {
+      const floorList = blk.floors >= 6 ? floors6 : floors4;
+      for (const fl of floorList) {
+        for (let s = 1; s <= blk.sectionsPerFloor; s++) {
           const roomId = fl === 'G' ? `G${s}` : `${fl}-${s}`;
           let assignedGroup = blk.branches[s % blk.branches.length] || 'General';
           let roomType: FloorSectionRoom['roomType'] = s <= 3 ? 'Computer Lab' : 'Classroom';
@@ -337,29 +502,51 @@ export function generateAllFloorSectionsDataset(): FloorSectionRoom[] {
               assignedGroup = 'LNCT Central Library (All Branches)';
               roomType = 'Central Library';
             } else if (fl === 'F2') {
-              assignedGroup = s <= 5 ? '2nd Yr B.Tech AIDS' : '2nd Yr B.Tech AIML';
+              assignedGroup = s <= 5 ? '2nd Yr B.Tech AIDS' : '2nd Yr B.Tech CSE-AIML';
               roomType = s <= 2 ? 'Computer Lab' : 'Classroom';
             } else if (fl === 'F3') {
-              assignedGroup = s <= 5 ? '3rd Yr B.Tech CSE-AIDS' : '3rd Yr B.Tech CSE-AIML';
+              assignedGroup = s <= 5 ? '3rd Yr B.Tech AIDS' : '3rd Yr B.Tech CSE-AIML';
               roomType = s <= 3 ? 'Computer Lab' : 'Classroom';
             } else {
-              assignedGroup = s % 2 === 0 ? '3rd Yr CSE-AIML' : '2nd Yr AIDS/AIML';
+              assignedGroup = s % 2 === 0 ? '3rd Yr CSE-AIML' : '2nd Yr AIDS / AIML';
             }
           } else if (blk.id === 'lncts-old' || blk.id === 'lncts-new') {
             if (fl === 'F2' || (fl === 'F3' && s <= 5)) {
-              assignedGroup = 'CSE-Cyber Security (LNCT&S Exclusive)';
+              assignedGroup = 'CSE-CY (LNCT&S Exclusive)';
               roomType = s <= 4 ? 'Computer Lab' : 'Classroom';
+            } else if (fl === 'G' && s <= 5) {
+              assignedGroup = 'EC (LNCT&S)';
+              roomType = 'Workshop/Lab';
             } else {
-              assignedGroup = blk.branches[s % blk.branches.length];
+              assignedGroup = s % 2 === 0 ? 'CSE (LNCT&S)' : 'CSE-AIML (LNCT&S)';
             }
           } else if (blk.id === 'lncte-building') {
             assignedGroup = s <= 4 ? 'CSE-DS (Data Science)' : s <= 7 ? 'CSE-AIML' : 'CSE';
           } else if (blk.id === 'lncp-pharmacy') {
             roomType = s <= 5 ? 'Pharmacy Lab' : 'Classroom';
+          } else if (blk.id === 'lnctu-agriculture') {
+            roomType = fl === 'G' || s <= 3 ? 'Agriculture Lab' : 'Classroom';
+            assignedGroup =
+              fl === 'G'
+                ? s <= 4
+                  ? 'Soil Science & Plant Pathology (B.Sc Agri)'
+                  : 'Agro-IoT & Seed Tech Lab'
+                : s % 2 === 0
+                ? 'B.Sc (Hons.) Agriculture - Agronomy'
+                : 'B.Sc (Hons.) Agriculture - Horticulture';
           } else if (blk.id === 'lnct-main') {
             if (fl === 'G') {
-              assignedGroup = s <= 4 ? 'Mechanical / Electrical Workshop' : 'EC / EEE';
-              roomType = s <= 5 ? 'Workshop/Lab' : 'Classroom';
+              assignedGroup = s <= 4 ? 'ME (Main Only) Workshop' : s <= 7 ? 'EE (Main Only) Lab' : 'EX (Main Only) Lab';
+              roomType = s <= 6 ? 'Workshop/Lab' : 'Classroom';
+            } else if (fl === 'F1') {
+              assignedGroup = s <= 6 ? 'EC (LNCT Main)' : 'EC-ACT (LNCT Main)';
+              roomType = s <= 4 ? 'Workshop/Lab' : 'Classroom';
+            } else if (fl === 'F2') {
+              assignedGroup = s <= 4 ? 'EE / EX (Main Only)' : 'CSE (LNCT Main)';
+            } else if (fl === 'F3') {
+              assignedGroup = s <= 5 ? 'CSE-AIML (LNCT Main)' : 'AIDS (LNCT Main)';
+            } else {
+              assignedGroup = s <= 4 ? 'ME (Main Only)' : 'CSE / EC-ACT Lecture Hall';
             }
           }
 
@@ -391,7 +578,10 @@ export function generateAllFloorSectionsDataset(): FloorSectionRoom[] {
         blockName: blk.name,
         floorCode: 'Roof',
         sectionNumber: 1,
-        assignedGroup: 'Rooftop Solar PV & HVAC Chiller Deck',
+        assignedGroup:
+          blk.id === 'lnctu-agriculture'
+            ? 'Agro-Weather Station & Polyhouse Roof Sensors'
+            : 'Rooftop Solar PV & HVAC Chiller Deck',
         roomType: 'Rooftop Chhatt',
         capacity: 10,
         currentOccupancy: 0,
@@ -401,20 +591,28 @@ export function generateAllFloorSectionsDataset(): FloorSectionRoom[] {
         iotNodeId: `NODE-${blk.code}-CHHATT`
       });
     } else {
-      // 1-2 floor special blocks (Refftronix Drone Lab, Canteen, Substation, Gate)
+      // 1-2 floor special blocks (Refftronix Drone Lab, Aryabhatta Auditorium, Canteen, Substation, Bus Stand Gate)
       for (let s = 1; s <= blk.sectionsPerFloor; s++) {
         const roomId = `G${s}`;
+        const isAudi = blk.id === 'aryabhatta-auditorium';
         rooms.push({
           roomId,
           blockId: blk.id,
           blockName: blk.name,
           floorCode: 'G',
           sectionNumber: s,
-          assignedGroup: blk.branches[0] || 'Facility',
-          roomType: blk.id === 'refftronix-drone-lab' ? 'Drone Lab' : 'Canteen/Utility',
-          capacity: blk.id === 'lnct-main-canteen' ? 140 : 25,
-          currentOccupancy: blk.id === 'lnct-main-canteen' ? 105 : 12,
-          tempC: 25.0,
+          assignedGroup: isAudi
+            ? blk.keyLabsOrRooms[s - 1] || 'Aryabhatta Auditorium Hall'
+            : blk.branches[0] || 'Facility',
+          roomType:
+            blk.id === 'refftronix-drone-lab'
+              ? 'Drone Lab'
+              : isAudi
+              ? 'Auditorium'
+              : 'Canteen/Utility',
+          capacity: isAudi ? 300 : blk.id === 'lnct-main-canteen' ? 140 : 25,
+          currentOccupancy: isAudi ? 85 : blk.id === 'lnct-main-canteen' ? 105 : 12,
+          tempC: isAudi ? 22.4 : 25.0,
           acOn: blk.relays.acOn,
           lightsOn: blk.relays.lightsOn,
           iotNodeId: `NODE-${blk.code}-${roomId}`
@@ -476,10 +674,10 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
   },
   {
     id: 'RGPV-TT-04',
-    branch: 'CSE-Cyber Security (LNCT&S Only)',
+    branch: 'CSE-CY (LNCT&S Only)',
     yearSem: '3rd Year / 5th Sem',
     buildingId: 'lncts-new',
-    buildingName: 'LNCT&S New Block',
+    buildingName: 'LNCT&S Block (New Block)',
     floorSections: 'F2-1 to F2-5',
     subjectCode: 'CY-501',
     subjectName: 'Cryptography, Network Security & Ethical Hacking',
@@ -506,13 +704,13 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
   },
   {
     id: 'RGPV-TT-06',
-    branch: 'EC & EC Advance',
+    branch: 'EC & EC-ACT (Branch)',
     yearSem: '3rd Year / 5th Sem',
     buildingId: 'lnct-main',
-    buildingName: 'LNCT Main Building',
-    floorSections: 'F1-1 to F1-8',
+    buildingName: 'LNCT Block (Main Building)',
+    floorSections: 'F1-1 to F1-10',
     subjectCode: 'EC-501',
-    subjectName: 'Microprocessors, Microcontrollers & Embedded Systems',
+    subjectName: 'Microprocessors, Microcontrollers & Advanced Comm. Tech',
     eventType: 'RGPV Final Exam',
     dayOrDate: '2026-12-10',
     timeSlot: '10:00 AM - 01:00 PM',
@@ -521,13 +719,13 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
   },
   {
     id: 'RGPV-TT-07',
-    branch: 'EEE & Electrical',
+    branch: 'EE & EX (LNCT Main Only)',
     yearSem: '3rd Year / 5th Sem',
     buildingId: 'lnct-main',
-    buildingName: 'LNCT Main Building',
-    floorSections: 'G3 to G8',
-    subjectCode: 'EE-502',
-    subjectName: 'Power Electronics & Microgrid Drives Lab',
+    buildingName: 'LNCT Block (Main Building)',
+    floorSections: 'G5 to G10 & F2-1 to F2-4',
+    subjectCode: 'EE-502 / EX-502',
+    subjectName: 'Power Electronics, Electrical Machines & Drives Lab',
     eventType: 'RGPV Practical',
     dayOrDate: '2026-11-24',
     timeSlot: '01:30 PM - 04:00 PM',
@@ -536,11 +734,11 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
   },
   {
     id: 'RGPV-TT-08',
-    branch: 'Mechanical Engineering',
+    branch: 'ME (LNCT Main Only)',
     yearSem: '3rd Year / 5th Sem',
     buildingId: 'lnct-main',
-    buildingName: 'LNCT Main Building',
-    floorSections: 'G1, G2 & F4-1 to F4-6',
+    buildingName: 'LNCT Block (Main Building)',
+    floorSections: 'G1 to G4 & F4-1 to F4-6',
     subjectCode: 'ME-501',
     subjectName: 'Internal Combustion Engines & Dynamics of Machines',
     eventType: 'Mid-Sem II',
@@ -581,6 +779,21 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
   },
   {
     id: 'RGPV-TT-11',
+    branch: 'B.Sc (Hons.) Agriculture',
+    yearSem: '2nd & 3rd Year (LNCTU)',
+    buildingId: 'lnctu-agriculture',
+    buildingName: 'LNCTU B.Sc Agriculture Building',
+    floorSections: 'G1 to G8 & F1-1 to F1-6',
+    subjectCode: 'AG-301',
+    subjectName: 'Soil Science, Crop Physiology & Smart Agro-IoT Practical',
+    eventType: 'RGPV Practical',
+    dayOrDate: 'Mon & Wed',
+    timeSlot: '10:30 AM - 01:00 PM',
+    expectedStudentLoad: 220,
+    predictedPowerKw: 19.6
+  },
+  {
+    id: 'RGPV-TT-12',
     branch: 'UAV & Robotics Practical',
     yearSem: '3rd Year Minor Project',
     buildingId: 'refftronix-drone-lab',
@@ -593,6 +806,21 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
     timeSlot: '01:00 PM - 04:30 PM',
     expectedStudentLoad: 65,
     predictedPowerKw: 18.4
+  },
+  {
+    id: 'RGPV-TT-13',
+    branch: 'All B.Tech Branches (5th Sem)',
+    yearSem: '3rd Year Minor Project & Placement',
+    buildingId: 'aryabhatta-auditorium',
+    buildingName: 'Aryabhatta Auditorium (Behind Bus Stand)',
+    floorSections: 'G1 Main Hall & G2 Stage',
+    subjectCode: 'MINOR-508',
+    subjectName: 'RGPV Minor Project Exhibition & T&P Pre-Placement Drive',
+    eventType: 'RGPV Practical',
+    dayOrDate: '2026-11-28',
+    timeSlot: '10:30 AM - 02:30 PM',
+    expectedStudentLoad: 920,
+    predictedPowerKw: 78.5
   }
 ];
 
@@ -600,8 +828,8 @@ export const LNCT_RGPV_TIMETABLE_DATA: RGPVTimetableRecord[] = [
 export const LNCT_RGPV_PAPER_PREDICTIONS: RGPVPaperPredictionRecord[] = [
   {
     id: 'PRED-AIML-501',
-    branch: 'CSE-AIML & CSE-AIDS',
-    buildingExclusiveNote: 'Sir CV Raman Block (2nd Yr & 3rd Yr) + LNCT Main / LNCTE',
+    branch: 'CSE-AIML & AIDS',
+    buildingExclusiveNote: 'Sir CV Raman Block (2nd & 3rd Yr) + LNCT Main (No AIDS in LNCT&S)',
     semester: '5th Sem (RGPV)',
     subjectCode: 'AL-501 / AD-501',
     subjectName: 'Deep Learning & Soft Computing / Machine Learning',
@@ -633,7 +861,7 @@ export const LNCT_RGPV_PAPER_PREDICTIONS: RGPVPaperPredictionRecord[] = [
   },
   {
     id: 'PRED-CY-501',
-    branch: 'CSE-Cyber Security',
+    branch: 'CSE-CY (Cyber Security)',
     buildingExclusiveNote: 'Exclusive to LNCT&S Old & New Blocks Only',
     semester: '5th Sem (RGPV)',
     subjectCode: 'CY-501',
@@ -722,14 +950,14 @@ export const LNCT_RGPV_PAPER_PREDICTIONS: RGPVPaperPredictionRecord[] = [
   },
   {
     id: 'PRED-EC-501',
-    branch: 'EC, EC Advance & EEE',
-    buildingExclusiveNote: 'LNCT Main Building + LNCT&S Old Block',
+    branch: 'EC & EC-ACT',
+    buildingExclusiveNote: 'LNCT Block (Main) + LNCT&S Old/New (EC Only)',
     semester: '5th Sem (RGPV)',
-    subjectCode: 'EC-501 / EE-502',
-    subjectName: 'Microprocessors, Embedded Systems & Power Electronics',
+    subjectCode: 'EC-501 / EC-ACT-502',
+    subjectName: 'Microprocessors, Embedded Systems & Advanced Comm. Tech',
     rgpvPaperFormat: 'RGPV 70 Marks · 8 Questions (Attempt any 5, 14M each) · 3 Hours',
     unitNumber: 'Unit I & III',
-    unitTitle: '8086 Pin Diagram, Interrupt Vector Table, ARM Cortex-M & PWM Inverters',
+    unitTitle: '8086 Pin Diagram, Interrupt Vector Table, ARM Cortex-M & 5G OFDM Modulation',
     prevYearSyllabusStatus: 'Modified Weightage',
     pastAppearances: 'Asked in RGPV Dec 2022, May 2024, Dec 2024',
     predictedProbabilityPct: 90,
@@ -742,16 +970,44 @@ export const LNCT_RGPV_PAPER_PREDICTIONS: RGPVPaperPredictionRecord[] = [
       },
       {
         part: 'Part B (7M Analytical)',
-        question: 'Analyze 3-Phase Voltage Source Inverter (180-degree conduction mode) line-to-line output harmonic THD.',
+        question: 'Explain OFDM sub-carrier orthogonality and cyclic prefix ISI mitigation in EC-ACT 5G communication links.',
         confidencePct: 88
       }
     ],
-    syllabusComparisonNotes: '8085 basics trimmed; ARM / ESP32 RTOS interrupt latency added in EC Advance Unit V.'
+    syllabusComparisonNotes: '8085 basics trimmed; ARM / ESP32 RTOS interrupt latency & OFDM modulation added in EC-ACT Unit V.'
+  },
+  {
+    id: 'PRED-EE-EX-502',
+    branch: 'EE & EX (Electrical / Electrical & Electronics)',
+    buildingExclusiveNote: 'Exclusive to LNCT Block (Main Building) Only',
+    semester: '5th Sem (RGPV)',
+    subjectCode: 'EE-502 / EX-502',
+    subjectName: 'Power Electronics, Electrical Machines & Microgrid Drives',
+    rgpvPaperFormat: 'RGPV 70 Marks · 8 Questions (Attempt any 5, 14M each) · 3 Hours',
+    unitNumber: 'Unit II & IV',
+    unitTitle: 'SCR Commutation, 3-Phase Voltage Source Inverters & DC-DC Buck-Boost Converters',
+    prevYearSyllabusStatus: 'High-Frequency Repeat',
+    pastAppearances: 'Asked in RGPV Dec 2022, Dec 2023, May 2024, Dec 2024',
+    predictedProbabilityPct: 92,
+    predictedMarksOutOf70: 28,
+    predictedQuestions: [
+      {
+        part: 'Part C (14M Long)',
+        question: 'Analyze 3-Phase Voltage Source Inverter in 180-degree conduction mode with phase & line voltage waveforms and harmonic THD.',
+        confidencePct: 94
+      },
+      {
+        part: 'Part B (7M Analytical)',
+        question: 'Derive the output voltage gain and critical inductance for continuous conduction mode in a DC-DC Buck-Boost Converter.',
+        confidencePct: 89
+      }
+    ],
+    syllabusComparisonNotes: 'Core SCR/Inverter derivations unchanged; Solar MPPT inverter grid-sync added to Unit V for EE & EX.'
   },
   {
     id: 'PRED-ME-501',
-    branch: 'Mechanical Engineering',
-    buildingExclusiveNote: 'LNCT Main Building (Ground & Upper Floors)',
+    branch: 'ME (Mechanical Engineering)',
+    buildingExclusiveNote: 'Exclusive to LNCT Block (Main Building) Only',
     semester: '5th Sem (RGPV)',
     subjectCode: 'ME-501',
     subjectName: 'Internal Combustion Engines & Dynamics of Machines',
@@ -803,6 +1059,34 @@ export const LNCT_RGPV_PAPER_PREDICTIONS: RGPVPaperPredictionRecord[] = [
       }
     ],
     syllabusComparisonNotes: 'Follows unified PCI/RGPV scheme; high consistency with 2023–2025 end-sem question banks.'
+  },
+  {
+    id: 'PRED-AG-301',
+    branch: 'B.Sc (Hons.) Agriculture',
+    buildingExclusiveNote: 'Dedicated LNCTU B.Sc Agriculture Building',
+    semester: '5th Sem (ICAR / LNCTU)',
+    subjectCode: 'AG-501',
+    subjectName: 'Soil Fertility, Rainfed Agronomy & Precision Agro-IoT',
+    rgpvPaperFormat: 'ICAR/LNCTU 70 Marks · Long Analytical + Short Notes + Practical Viva',
+    unitNumber: 'Unit II & IV',
+    unitTitle: 'NPK Nutrient Cycling, Drip Fertigation & Soil Moisture Sensor Telemetry',
+    prevYearSyllabusStatus: 'Modified Weightage',
+    pastAppearances: 'Asked in 2023, 2024, 2025 Semester Exams',
+    predictedProbabilityPct: 90,
+    predictedMarksOutOf70: 26,
+    predictedQuestions: [
+      {
+        part: 'Part C (14M Long)',
+        question: 'Explain Integrated Nutrient Management (INM) for Malwa/Bhopal black cotton soil (Vertisols) and calculate NPK fertilizer dose for wheat.',
+        confidencePct: 92
+      },
+      {
+        part: 'Part B (7M Analytical)',
+        question: 'Describe how soil moisture dielectric sensors and polyhouse microclimate relays optimize water efficiency in drip irrigation.',
+        confidencePct: 88
+      }
+    ],
+    syllabusComparisonNotes: 'Precision agriculture & smart irrigation IoT weightage increased in 2026 ICAR-aligned syllabus.'
   }
 ];
 
@@ -881,18 +1165,20 @@ export const LNCT_SPATIAL_BLUEPRINT_DATA = LNCT_CAMPUS_BLOCKS.map(b => ({
 // 30-day timetable-driven IoT dataset using exact LNCT Raisen Road buildings, floors & G1..F5-10 sections
 export function generate30DayTimetableDataset(days: number = 30): RoomScheduleIoTRecord[] {
   const sampleSections = [
-    { block: 'LNCT_Main_Building', floor: 'G', section: 'G4', branch: 'EC / Mechanical' },
-    { block: 'LNCT_Main_Building', floor: 'F3', section: 'F3-2', branch: 'CSE / EEE' },
+    { block: 'LNCT_Block_Main', floor: 'G', section: 'G4', branch: 'ME / EE / EX (Main Only)' },
+    { block: 'LNCT_Block_Main', floor: 'F1', section: 'F1-8', branch: 'EC / EC-ACT' },
     { block: 'Sir_CV_Raman_Block', floor: 'G', section: 'G1_Library', branch: 'Central Library' },
-    { block: 'Sir_CV_Raman_Block', floor: 'F2', section: 'F2-4', branch: '2nd Yr AIDS & AIML' },
-    { block: 'Sir_CV_Raman_Block', floor: 'F3', section: 'F3-7', branch: '3rd Yr CSE-AIDS & AIML' },
+    { block: 'Sir_CV_Raman_Block', floor: 'F2', section: 'F2-4', branch: '2nd Yr AIDS & CSE-AIML' },
+    { block: 'Sir_CV_Raman_Block', floor: 'F3', section: 'F3-7', branch: '3rd Yr AIDS & CSE-AIML' },
     { block: 'Refftronix_Drone_Lab', floor: 'G', section: 'G1', branch: 'UAV Drone R&D' },
     { block: 'Charles_Babbage_IT', floor: 'F2', section: 'F2-5', branch: 'IT & RGPV Lab' },
-    { block: 'LNCTS_Old_Block', floor: 'F2', section: 'F2-3', branch: 'CSE-Cyber Security (LNCT&S)' },
-    { block: 'LNCTS_New_Block', floor: 'F1', section: 'F1-6', branch: 'CSE-Cyber Security / AIML' },
+    { block: 'LNCTS_Old_Block', floor: 'F2', section: 'F2-3', branch: 'CSE-CY (LNCT&S Only)' },
+    { block: 'LNCTS_New_Block', floor: 'F1', section: 'F1-6', branch: 'CSE-CY / CSE-AIML (No AIDS)' },
     { block: 'LNCTE_Building', floor: 'F1', section: 'F1-8', branch: 'CSE-DS / CSE-AIML' },
     { block: 'LNCTU_Building', floor: 'F2', section: 'F2-2', branch: 'LNCT University' },
-    { block: 'LNCP_Pharmacy', floor: 'G', section: 'G2', branch: 'B.Pharm Pharmaceutics' }
+    { block: 'LNCTU_BSc_Agriculture_Bldg', floor: 'G', section: 'G3', branch: 'B.Sc (Hons.) Agriculture' },
+    { block: 'LNCP_Pharmacy', floor: 'G', section: 'G2', branch: 'B.Pharm Pharmaceutics' },
+    { block: 'Aryabhatta_Auditorium', floor: 'G', section: 'G1_Hall', branch: 'Seminars & Placement Drives' }
   ];
 
   const records: RoomScheduleIoTRecord[] = [];
@@ -1167,6 +1453,32 @@ export const LNCT_CAMPUS_ASSETS: CampusAsset[] = [
     maintenanceHistory: [
       { date: '2026-08-05', action: 'Dedicated VLAN firewall & cooling blower inspection', technician: 'LNCT&S CSE Cyber Team' }
     ]
+  },
+  {
+    id: 'AST-HVAC-ARYA01',
+    name: 'Aryabhatta Auditorium 120 TR Central AHU & Chiller',
+    blockId: 'aryabhatta-auditorium',
+    location: 'Aryabhatta Auditorium Plant Room (Behind LNCT Bus Stand)',
+    category: 'hvac',
+    makeModel: 'Voltas Scroll Chiller 120 TR + Variable Speed AHU',
+    ratedCapacity: '120 TR / 88 kW Peak',
+    installedYear: 2022,
+    lastServiceDate: '2026-09-18',
+    nextScheduledService: '2027-01-18',
+    healthIndex: 91,
+    vibrationRms: 1.48,
+    vibrationThreshold: 2.80,
+    bearingTempC: 51.0,
+    tempThreshold: 68.0,
+    currentDrawAmps: 118.4,
+    harmonicThdPct: 2.7,
+    predictedRulDays: 195,
+    failureRisk: 'low',
+    iotSensorNode: 'NODE-ARYA-AHU-01 (BACnet IP + ESP32 Relay)',
+    telemetryStatus: 'online',
+    maintenanceHistory: [
+      { date: '2026-09-18', action: 'VFD belt tensioning & damper actuator pre-cooling calibration', technician: 'LNCT Estate HVAC Team' }
+    ]
   }
 ];
 
@@ -1230,7 +1542,7 @@ export const LNCT_STUDENT_DENSITY_ZONES: StudentDensityZone[] = [
   },
   {
     zoneId: 'ZONE-MAIN-ECE-MECH',
-    zoneName: 'LNCT Main EC / EC Adv / EEE / Mech (G1..F3)',
+    zoneName: 'LNCT Main: EC / EC-ACT / EE / EX / ME (G1..F3)',
     blockId: 'lnct-main',
     floor: 'G to F3',
     areaSqm: 1600,
@@ -1249,7 +1561,7 @@ export const LNCT_STUDENT_DENSITY_ZONES: StudentDensityZone[] = [
   },
   {
     zoneId: 'ZONE-LNCTS-CYBER',
-    zoneName: 'LNCT&S Cyber Security Exclusive Floor (F2-1..F2-10)',
+    zoneName: 'LNCT&S CSE-CY Exclusive Floor (F2-1..F2-10)',
     blockId: 'lncts-new',
     floor: 'Floor F2',
     areaSqm: 680,
@@ -1322,6 +1634,25 @@ export const LNCT_STUDENT_DENSITY_ZONES: StudentDensityZone[] = [
     congestionLevel: 'low',
     hvacSetpointOptimalC: 24.5,
     hvacSavingsKw: 1.1
+  },
+  {
+    zoneId: 'ZONE-ARYA-AUDI',
+    zoneName: 'Aryabhatta Auditorium (Behind LNCT Bus Stand)',
+    blockId: 'aryabhatta-auditorium',
+    floor: 'Main Hall & Balcony',
+    areaSqm: 1450,
+    maxCapacity: 1200,
+    currentOccupancy: 340,
+    densityPerSqm: 0.23,
+    inflowRatePerHour: 140,
+    outflowRatePerHour: 45,
+    wifiProbeCount: 378,
+    tofSensorCount: 6,
+    predictedDensity1h: 0.62,
+    predictedDensity2h: 0.12,
+    congestionLevel: 'moderate',
+    hvacSetpointOptimalC: 22.0,
+    hvacSavingsKw: 11.8
   }
 ];
 
@@ -1343,11 +1674,13 @@ export const LNCT_ENERGY_TIMESERIES_24H: EnergyReading[] = [
 ];
 
 export const LNCT_SAMPLE_IOT_TELEMETRY: IoTTelemetryRecord[] = [
-  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-CVR-F3-2', blockId: 'cv-raman-block', blockName: 'Sir CV Raman Block', zone: 'F3-2 (3rd Yr CSE-AIDS)', floor: 'F3', tempCelsius: 23.1, humidityRh: 48.0, co2Ppm: 745, acousticDb: 58.2, ambientLux: 440, activePowerKw: 12.4, powerFactor: 0.95, pirCount: 48, wifiProbeCount: 64, vibrationRms: 0.18, batteryPct: 100, rssiDbm: -52 },
+  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-CVR-F3-2', blockId: 'cv-raman-block', blockName: 'Sir CV Raman Block', zone: 'F3-2 (3rd Yr AIDS)', floor: 'F3', tempCelsius: 23.1, humidityRh: 48.0, co2Ppm: 745, acousticDb: 58.2, ambientLux: 440, activePowerKw: 12.4, powerFactor: 0.95, pirCount: 48, wifiProbeCount: 64, vibrationRms: 0.18, batteryPct: 100, rssiDbm: -52 },
   { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-CVR-G1-LIB', blockId: 'cv-raman-block', blockName: 'Sir CV Raman Block', zone: 'G1 Central Library', floor: 'G', tempCelsius: 22.4, humidityRh: 46.2, co2Ppm: 620, acousticDb: 36.4, ambientLux: 490, activePowerKw: 18.6, powerFactor: 0.96, pirCount: 84, wifiProbeCount: 312, vibrationRms: 0.11, batteryPct: 100, rssiDbm: -48 },
-  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCTM-F1-4', blockId: 'lnct-main', blockName: 'LNCT Main Building', zone: 'F1-4 (EC Advance Lab)', floor: 'F1', tempCelsius: 24.2, humidityRh: 49.5, co2Ppm: 680, acousticDb: 54.0, ambientLux: 460, activePowerKw: 16.8, powerFactor: 0.94, pirCount: 36, wifiProbeCount: 44, vibrationRms: 0.24, batteryPct: 99, rssiDbm: -55 },
-  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCTS-F2-3', blockId: 'lncts-new', blockName: 'LNCT&S New Block', zone: 'F2-3 (CSE-Cyber Security)', floor: 'F2', tempCelsius: 22.9, humidityRh: 47.1, co2Ppm: 710, acousticDb: 52.8, ambientLux: 430, activePowerKw: 14.2, powerFactor: 0.95, pirCount: 42, wifiProbeCount: 58, vibrationRms: 0.16, batteryPct: 100, rssiDbm: -51 },
+  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-ARYA-HALL01', blockId: 'aryabhatta-auditorium', blockName: 'Aryabhatta Auditorium (Behind Bus Stand)', zone: 'G1 Acoustic Main Hall', floor: 'G', tempCelsius: 22.2, humidityRh: 47.0, co2Ppm: 615, acousticDb: 64.8, ambientLux: 380, activePowerKw: 46.2, powerFactor: 0.95, pirCount: 120, wifiProbeCount: 378, vibrationRms: 0.22, batteryPct: 100, rssiDbm: -50 },
+  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCTM-F1-8', blockId: 'lnct-main', blockName: 'LNCT Block (Main)', zone: 'F1-8 (EC-ACT Lab)', floor: 'F1', tempCelsius: 24.2, humidityRh: 49.5, co2Ppm: 680, acousticDb: 54.0, ambientLux: 460, activePowerKw: 16.8, powerFactor: 0.94, pirCount: 36, wifiProbeCount: 44, vibrationRms: 0.24, batteryPct: 99, rssiDbm: -55 },
+  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCTS-F2-3', blockId: 'lncts-new', blockName: 'LNCT&S Block (New)', zone: 'F2-3 (CSE-CY Only)', floor: 'F2', tempCelsius: 22.9, humidityRh: 47.1, co2Ppm: 710, acousticDb: 52.8, ambientLux: 430, activePowerKw: 14.2, powerFactor: 0.95, pirCount: 42, wifiProbeCount: 58, vibrationRms: 0.16, batteryPct: 100, rssiDbm: -51 },
   { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCTE-F1-7', blockId: 'lncte-building', blockName: 'LNCTE Building', zone: 'F1-7 (CSE-DS Analytics)', floor: 'F1', tempCelsius: 23.6, humidityRh: 48.8, co2Ppm: 690, acousticDb: 55.1, ambientLux: 450, activePowerKw: 15.1, powerFactor: 0.94, pirCount: 39, wifiProbeCount: 52, vibrationRms: 0.19, batteryPct: 98, rssiDbm: -56 },
+  { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCTU-AG-G2', blockId: 'lnctu-agriculture', blockName: 'LNCTU B.Sc Agriculture Bldg', zone: 'G2 Soil & Polyhouse Lab', floor: 'G', tempCelsius: 25.4, humidityRh: 61.2, co2Ppm: 515, acousticDb: 46.5, ambientLux: 610, activePowerKw: 8.6, powerFactor: 0.93, pirCount: 28, wifiProbeCount: 38, vibrationRms: 0.21, batteryPct: 100, rssiDbm: -54 },
   { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-RFT-G1', blockId: 'refftronix-drone-lab', blockName: 'Refftronix Drone Lab', zone: 'G1 Flight Cage', floor: 'G', tempCelsius: 24.8, humidityRh: 45.0, co2Ppm: 510, acousticDb: 74.2, ambientLux: 520, activePowerKw: 9.4, powerFactor: 0.92, pirCount: 16, wifiProbeCount: 22, vibrationRms: 1.12, batteryPct: 100, rssiDbm: -49 },
   { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-CBB-G1-DC', blockId: 'charles-babbage-it', blockName: 'Charles Babbage IT', zone: 'G1 RGPV Practical Center', floor: 'G', tempCelsius: 21.8, humidityRh: 44.0, co2Ppm: 660, acousticDb: 59.5, ambientLux: 480, activePowerKw: 28.4, powerFactor: 0.97, pirCount: 56, wifiProbeCount: 72, vibrationRms: 0.25, batteryPct: 100, rssiDbm: -50 },
   { timestamp: '2026-11-14T10:15:00Z', nodeId: 'NODE-LNCP-F1-2', blockId: 'lncp-pharmacy', blockName: 'LNCP Pharmacy', zone: 'F1-2 Formulation Lab', floor: 'F1', tempCelsius: 22.0, humidityRh: 42.5, co2Ppm: 540, acousticDb: 48.9, ambientLux: 540, activePowerKw: 11.8, powerFactor: 0.91, pirCount: 28, wifiProbeCount: 34, vibrationRms: 0.68, batteryPct: 97, rssiDbm: -59 },
@@ -1359,7 +1692,7 @@ export const LNCT_DIGITAL_TWIN_SCENARIOS: DigitalTwinScenario[] = [
   {
     id: 'nominal-weekday',
     title: 'Nominal RGPV College Day (Baseline)',
-    description: 'Regular classes across LNCT Main, CV Raman (2nd/3rd Yr AIDS & AIML + Library), LNCT&S (CSE-Cyber Security), LNCTE (CSE-DS), and LNCP.',
+    description: 'Regular classes across LNCT Main (ME/EE/EX/EC-ACT), Sir CV Raman Block (AIDS/AIML + Library), LNCT&S (CSE-CY Only, no AIDS), LNCTE (CSE-DS), Aryabhatta Auditorium (Behind Bus Stand), LNCP & LNCTU B.Sc Agriculture.',
     badge: 'Baseline Mode',
     impactMetrics: [
       { label: 'Campus Total Demand', value: '905 kW', change: 'Normal' },

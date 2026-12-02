@@ -67,7 +67,7 @@ class RelayCommand(BaseModel):
     lights_on: Optional[bool] = None
     auto_control: Optional[bool] = None
 
-# In-memory block relay states across all 12 LNCT Raisen Road blocks
+# In-memory block relay states across all 14 physical LNCT Raisen Road buildings
 BLOCK_RELAYS: Dict[str, Dict[str, bool]] = {
     "lnct-main": {"acOn": True, "lightsOn": True, "autoControl": True},
     "cv-raman-block": {"acOn": True, "lightsOn": True, "autoControl": True},
@@ -77,7 +77,9 @@ BLOCK_RELAYS: Dict[str, Dict[str, bool]] = {
     "lncts-new": {"acOn": True, "lightsOn": True, "autoControl": True},
     "lncte-building": {"acOn": True, "lightsOn": True, "autoControl": True},
     "lnctu-building": {"acOn": True, "lightsOn": True, "autoControl": True},
+    "lnctu-agriculture": {"acOn": True, "lightsOn": True, "autoControl": True},
     "lncp-pharmacy": {"acOn": True, "lightsOn": True, "autoControl": True},
+    "aryabhatta-auditorium": {"acOn": True, "lightsOn": True, "autoControl": True},
     "lnct-main-canteen": {"acOn": False, "lightsOn": True, "autoControl": True},
     "substation-solar": {"acOn": True, "lightsOn": True, "autoControl": False},
     "raisen-main-gate": {"acOn": True, "lightsOn": True, "autoControl": False},

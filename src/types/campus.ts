@@ -7,10 +7,22 @@ export type CampusBlockId =
   | 'lncts-new'
   | 'lncte-building'
   | 'lnctu-building'
+  | 'lnctu-agriculture'
   | 'lncp-pharmacy'
+  | 'aryabhatta-auditorium'
   | 'lnct-main-canteen'
   | 'substation-solar'
   | 'raisen-main-gate';
+
+export interface BranchBuildingMapping {
+  branchCode: string;
+  branchFullName: string;
+  degreeType: 'B.Tech (RGPV)' | 'Pharmacy (RGPV/PCI)' | 'University (LNCTU)';
+  hostedBuildingIds: CampusBlockId[];
+  hostedBuildingNames: string;
+  exclusivityRule: string;
+  floorNotes: string;
+}
 
 export interface FloorSectionRoom {
   roomId: string;
@@ -19,7 +31,17 @@ export interface FloorSectionRoom {
   floorCode: 'G' | 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'Roof';
   sectionNumber: number;
   assignedGroup: string;
-  roomType: 'Classroom' | 'Computer Lab' | 'Central Library' | 'Workshop/Lab' | 'Drone Lab' | 'Pharmacy Lab' | 'Canteen/Utility' | 'Rooftop Chhatt';
+  roomType:
+    | 'Classroom'
+    | 'Computer Lab'
+    | 'Central Library'
+    | 'Workshop/Lab'
+    | 'Drone Lab'
+    | 'Pharmacy Lab'
+    | 'Agriculture Lab'
+    | 'Auditorium'
+    | 'Canteen/Utility'
+    | 'Rooftop Chhatt';
   capacity: number;
   currentOccupancy: number;
   tempC: number;

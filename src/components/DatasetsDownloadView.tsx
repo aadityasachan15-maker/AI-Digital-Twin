@@ -8,6 +8,7 @@ import {
   LNCT_SPATIAL_BLUEPRINT_DATA,
   LNCT_DISTANCE_MATRIX,
   LNCT_ALL_ROOM_SECTIONS,
+  LNCT_BRANCH_DIRECTORY,
   LNCT_RGPV_TIMETABLE_DATA,
   LNCT_RGPV_PAPER_PREDICTIONS,
   generate30DayTimetableDataset,
@@ -25,6 +26,7 @@ import {
 } from 'lucide-react';
 
 type DatasetType =
+  | 'branches'
   | 'timetable30d'
   | 'rooms'
   | 'rgpv-tt'
@@ -37,7 +39,7 @@ type DatasetType =
   | 'density';
 
 export const DatasetsDownloadView: React.FC = () => {
-  const [activeDataset, setActiveDataset] = useState<DatasetType>('rooms');
+  const [activeDataset, setActiveDataset] = useState<DatasetType>('branches');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [rowsPerPage] = useState<number>(10);
@@ -100,35 +102,40 @@ export const DatasetsDownloadView: React.FC = () => {
   let datasetDescription = '';
   let filenamePrefix = '';
 
-  if (activeDataset === 'rooms') {
+  if (activeDataset === 'branches') {
+    currentData = LNCT_BRANCH_DIRECTORY as unknown as Record<string, unknown>[];
+    datasetTitle = `LNCT Academic Branches vs Physical Buildings Mapping (${LNCT_BRANCH_DIRECTORY.length} Branches)`;
+    datasetDescription = 'Strict relational table separating academic branches (CSE, CSE-AIML, AIDS, CSE-CY, CSE-DS, EC, EC-ACT, EE, EX, ME, B.Pharm, B.Sc Agriculture) from physical buildings—enforcing ME/EE/EX in LNCT Main only, CSE-CY in LNCT&S only, and NO AIDS in LNCT&S.';
+    filenamePrefix = 'lnct_branches_vs_buildings_mapping';
+  } else if (activeDataset === 'rooms') {
     currentData = LNCT_ALL_ROOM_SECTIONS as unknown as Record<string, unknown>[];
-    datasetTitle = `LNCT All Blocks, 6 Floors (G to F5 + Chhatt) & 10 Sections/Floor (${LNCT_ALL_ROOM_SECTIONS.length} Rooms)`;
-    datasetDescription = 'Complete room/section inventory (G1..G10 to F5-1..F5-10) mapping CV Raman Central Library + 2nd/3rd Yr AIDS/AIML, LNCT&S Exclusive CSE-Cyber Security, LNCTE CSE-DS, LNCT Main, IT Charles Babbage, Refftronix Drone Lab & LNCP.';
-    filenamePrefix = 'lnct_all_floor_sections_480plus';
+    datasetTitle = `LNCT All Physical Buildings, Floors (G to F5 + Chhatt) & Sections (${LNCT_ALL_ROOM_SECTIONS.length} Rooms)`;
+    datasetDescription = 'Complete room/section inventory (G1..G10 to F5-1..F5-10) mapping CV Raman Library + 2nd/3rd Yr AIDS/AIML, LNCT&S Exclusive CSE-CY (no AIDS), LNCTE CSE-DS, LNCT Main (ME/EE/EX/EC-ACT), IT Charles Babbage, Refftronix Drone Lab, LNCP & LNCTU B.Sc Agriculture.';
+    filenamePrefix = 'lnct_all_floor_sections';
   } else if (activeDataset === 'timetable30d') {
     currentData = timetableData as unknown as Record<string, unknown>[];
     datasetTitle = `LNCT ${timetableDays}-Day Timetable & Wastage Anomaly Dataset (${timetableData.length.toLocaleString('en-IN')} rows)`;
-    datasetDescription = 'Hourly room-level dataset across LNCT Main, CV Raman, LNCT&S, LNCTE, Charles Babbage IT, Drone Lab & LNCP with college-hour occupancy and AC wastage flags.';
+    datasetDescription = 'Hourly room-level dataset across LNCT Main, Sir CV Raman Block, LNCT&S, LNCTE, Charles Babbage IT, Refftronix Drone Lab, LNCTU Agriculture, LNCP & Aryabhatta Auditorium with college-hour occupancy and AC wastage flags.';
     filenamePrefix = 'lnct_30day_iot_dataset';
   } else if (activeDataset === 'rgpv-tt') {
     currentData = LNCT_RGPV_TIMETABLE_DATA as unknown as Record<string, unknown>[];
     datasetTitle = 'LNCT RGPV Timetable, Practicals, Mid-Sems & Final Exams Load';
-    datasetDescription = 'Maps RGPV theory classes, practicals, Mid-Sem I/II, and final exams across exact LNCT blocks, floors, and branches.';
+    datasetDescription = 'Maps RGPV theory classes, practicals, Mid-Sem I/II, Final Exams & Aryabhatta Auditorium project expos across exact LNCT buildings, floors, and branches.';
     filenamePrefix = 'lnct_rgpv_timetable_exams';
   } else if (activeDataset === 'rgpv-pred') {
     currentData = LNCT_RGPV_PAPER_PREDICTIONS as unknown as Record<string, unknown>[];
     datasetTitle = 'RGPV Syllabus Comparison & Exam Paper Predictions';
-    datasetDescription = 'Compares previous year vs current RGPV syllabus changes across CSE, AIML, AIDS, Cyber Security, DS, EC, EEE, Mechanical & Pharmacy with predicted 70-mark exam questions.';
+    datasetDescription = 'Compares previous year vs current RGPV syllabus changes across CSE, CSE-AIML, AIDS, CSE-CY, CSE-DS, EC, EC-ACT, EE, EX, ME, B.Pharm & B.Sc Agriculture with predicted exam questions.';
     filenamePrefix = 'lnct_rgpv_paper_predictions';
   } else if (activeDataset === 'spatial') {
     currentData = LNCT_SPATIAL_BLUEPRINT_DATA as unknown as Record<string, unknown>[];
-    datasetTitle = 'LNCT Raisen Road Building Spatial & GPS Blueprint';
-    datasetDescription = 'Exact GPS Latitude/Longitude, 6-floor + Chhatt structure, branch distribution, and distances from Main Gate & Sir CV Raman Central Library.';
+    datasetTitle = 'LNCT Raisen Road Physical Buildings GPS Blueprint (14 Buildings)';
+    datasetDescription = 'Exact GPS Latitude/Longitude, floors + Chhatt structure, hosted branches, and distances from LNCT Bus Stand & Sir CV Raman Block across all 14 physical buildings (including Aryabhatta Auditorium behind the Bus Stand).';
     filenamePrefix = 'lnct_buildings_spatial';
   } else if (activeDataset === 'distances') {
     currentData = LNCT_DISTANCE_MATRIX as unknown as Record<string, unknown>[];
     datasetTitle = 'LNCT Inter-Building Distance & Walking Time Matrix';
-    datasetDescription = 'Pairwise Haversine straight-line and campus walkway distances (meters) plus walking duration between all 12 LNCT Raisen Road blocks.';
+    datasetDescription = 'Pairwise Haversine straight-line and campus walkway distances (meters) plus walking duration between all 14 physical LNCT Raisen Road buildings.';
     filenamePrefix = 'lnct_distance_matrix';
   } else if (activeDataset === 'telemetry') {
     currentData = customTelemetryRows as unknown as Record<string, unknown>[];
@@ -223,11 +230,12 @@ export const DatasetsDownloadView: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-950 rounded-lg border border-slate-800">
           {[
+            { id: 'branches', label: '00. Branches vs Buildings', count: `${LNCT_BRANCH_DIRECTORY.length}` },
             { id: 'rooms', label: '01. Floor & Section Rooms', count: `${LNCT_ALL_ROOM_SECTIONS.length}` },
             { id: 'timetable30d', label: '02. 30-Day IoT & Wastage', count: `${timetableData.length}` },
             { id: 'rgpv-tt', label: '03. RGPV Timetable & Exams', count: `${LNCT_RGPV_TIMETABLE_DATA.length}` },
             { id: 'rgpv-pred', label: '04. RGPV Paper Predictor', count: `${LNCT_RGPV_PAPER_PREDICTIONS.length}` },
-            { id: 'spatial', label: '05. Campus GPS Blueprint', count: `${LNCT_SPATIAL_BLUEPRINT_DATA.length}` },
+            { id: 'spatial', label: '05. Physical Buildings GPS', count: `${LNCT_SPATIAL_BLUEPRINT_DATA.length}` },
             { id: 'distances', label: '06. Distance Matrix', count: `${LNCT_DISTANCE_MATRIX.length}` },
             { id: 'telemetry', label: '07. High-Freq Telemetry', count: `${customTelemetryRows.length}` },
             { id: 'assets', label: '08. Assets', count: `${LNCT_CAMPUS_ASSETS.length}` },

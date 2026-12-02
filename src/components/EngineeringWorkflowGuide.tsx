@@ -147,7 +147,7 @@ def on_message(client, userdata, msg):
         data = json.loads(msg.payload.decode('utf-8'))
         # Store in TimescaleDB hypertable
         # Run Isolation Forest vibration anomaly score
-        # Broadcast to active WebSockets for 2.5D Digital Twin
+        # Broadcast to active WebSockets for 3D Three.js Digital Twin
     except Exception as e:
         print(f"[ERROR] Failed to process packet: {e}")
 
@@ -161,7 +161,7 @@ mqtt_client.loop_start()
 async def get_live_twin_state():
     return {
         "institution": "Lakshmi Narain College of Technology, Bhopal",
-        "location": "Kalchuri Nagar, Raisen Road, Bhopal, MP",
+        "location": "LNCT Campus, Raisen Road, Bhopal, MP",
         "campus_status": "NOMINAL",
         "total_active_load_kw": 645.2,
         "solar_pv_generation_kw": 445.0,
@@ -198,7 +198,7 @@ class STGCNBlock(nn.Module):
         x_out = p * torch.sigmoid(q)
         return self.batch_norm(x_out)
 
-# Adjacency Graph: Nodes = [CSE, ECE, Mech, Auditorium, Library, Mess, Gate]
+# Adjacency Graph: Nodes = [LNCT_Main, CV_Raman, LNCTS, LNCTE, Aryabhatta_Audi, Bus_Stand, Canteen]
 # A_norm accounts for pedestrian walking distances between LNCT blocks`,
     bacnet: `# =========================================================================
 # LNCT BHOPAL DIGITAL TWIN CLOSED-LOOP CYBER-PHYSICAL ACTUATOR
@@ -290,7 +290,7 @@ def execute_hvac_feedback_loop(zone_name: str, predicted_density: float):
             <h3 className="text-base font-semibold text-white">
               End-to-End System Architecture (5-Tier Cyber-Physical Pipeline)
             </h3>
-            <span className="text-xs text-slate-400">From silicon edge perception to 2.5D visual twin and field relay actuation</span>
+            <span className="text-xs text-slate-400">From silicon edge perception to 3D Three.js visual twin and field relay actuation</span>
           </div>
         </div>
 
@@ -380,7 +380,7 @@ def execute_hvac_feedback_loop(zone_name: str, predicted_density: float):
               </div>
               <strong className="text-white block mb-1">Visual & Actuation</strong>
               <ul className="text-slate-400 space-y-1 text-[11px]">
-                <li>· React + 2.5D Isometric Twin</li>
+                <li>· React + Three.js 3D Twin</li>
                 <li>· WebSockets Telemetry</li>
                 <li>· BACnet MS/TP Damper Relay</li>
                 <li>· Modbus Chiller Throttle</li>
@@ -443,7 +443,7 @@ def execute_hvac_feedback_loop(zone_name: str, predicted_density: float):
               <span className="text-cyan-400 font-mono text-[11px]">Duration: 1–2 Weeks</span>
             </div>
             <p className="text-slate-400 leading-relaxed">
-              Deploy PostgreSQL with TimescaleDB extension on a local server in the LNCT Central Server Room (Block A). Construct hypertables partitioned on timestamp (chunk time interval = 7 days). Store LNCT campus GIS coordinates using PostGIS geometries.
+              Deploy PostgreSQL with TimescaleDB extension on a local server in the LNCT Central Server Room (Charles Babbage IT Block). Construct hypertables partitioned on timestamp (chunk time interval = 7 days). Store LNCT campus GIS coordinates using PostGIS geometries.
             </p>
           </div>
 
@@ -469,7 +469,7 @@ def execute_hvac_feedback_loop(zone_name: str, predicted_density: float):
               <span className="text-cyan-400 font-mono text-[11px]">Duration: 2 Weeks</span>
             </div>
             <p className="text-slate-400 leading-relaxed">
-              Mount the 2.5D visual twin frontend and establish low-latency WebSocket communication. Wire up closed-loop BACnet or Modbus relays to interface with the actual AHU controller in Kalchuri Auditorium and Substation capacitor banks.
+              Mount the 3D Three.js visual twin frontend and establish low-latency WebSocket communication. Wire up closed-loop BACnet or Modbus relays to interface with the actual AHU controller in Aryabhatta Auditorium (behind LNCT Bus Stand) and Substation capacitor banks.
             </p>
           </div>
         </div>

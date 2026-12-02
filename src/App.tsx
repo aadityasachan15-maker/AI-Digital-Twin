@@ -16,19 +16,61 @@ import {
   LiveTelemetryPacket
 } from './types/campus';
 import {
+  LNCT_BRANCH_DIRECTORY,
   LNCT_CAMPUS_BLOCKS,
   LNCT_DIGITAL_TWIN_SCENARIOS
 } from './data/lnctCampusData';
 import {
+  Box,
+  GraduationCap,
+  Zap,
+  Activity,
+  Users,
+  Database,
+  Cpu,
   Building2,
-  MapPin,
-  ChevronRight
+  Sun,
+  ShieldCheck,
+  X,
+  Sliders
 } from 'lucide-react';
 
+interface NavItem {
+  id: MainSectionTab;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
+}
+
+const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
+  {
+    title: 'Spatial Twin',
+    items: [
+      { id: 'overview', label: 'Overview & 3D Twin', icon: Box }
+    ]
+  },
+  {
+    title: 'AI & Analytics',
+    items: [
+      { id: 'rgpv', label: 'RGPV & Exam AI', icon: GraduationCap },
+      { id: 'energy', label: 'Energy & Solar', icon: Zap },
+      { id: 'assets', label: 'Asset Health', icon: Activity },
+      { id: 'density', label: 'Student Density', icon: Users }
+    ]
+  },
+  {
+    title: 'Project Deliverables',
+    items: [
+      { id: 'datasets', label: 'Datasets (CSV/JSON)', icon: Database },
+      { id: 'hardware', label: 'FastAPI & ESP32', icon: Cpu }
+    ]
+  }
+];
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<MainSectionTab>('map');
-  const [telemetrySubTab, setTelemetrySubTab] = useState<'energy' | 'assets' | 'density'>('energy');
+  const [activeTab, setActiveTab] = useState<MainSectionTab>('overview');
   const [hardwareSubTab, setHardwareSubTab] = useState<'simulator' | 'blueprint'>('simulator');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const [blocks, setBlocks] = useState<CampusBlock[]>(LNCT_CAMPUS_BLOCKS);
   const [packets, setPackets] = useState<LiveTelemetryPacket[]>([]);
@@ -65,7 +107,6 @@ export default function App() {
     relay: 'acOn' | 'lightsOn' | 'autoControl',
     value: boolean
   ) => {
-    // Optimistically update UI immediately
     setBlocks(prev =>
       prev.map(b =>
         b.id === blockId ? { ...b, relays: { ...b.relays, [relay]: value } } : b
@@ -103,192 +144,323 @@ export default function App() {
     handleSelectScenario(LNCT_DIGITAL_TWIN_SCENARIOS[0]);
   };
 
-  const totalOccupancy = Math.round(7200 * densityMultiplier);
-  const solarGenKw = Math.round(520 * solarMultiplier);
+  const handleSelectNav = (tab: MainSectionTab) => {
+    setActiveTab(tab);
+    setMobileMenuOpen(false);
+  };
+
+  const totalOccupancy = Math.round(
+    blocks.reduce((sum, b) => sum + b.currentOccupancy, 0) * densityMultiplier
+  );
+  const solarGenKw = Math.round(492 * solarMultiplier);
   const totalDemandKw = Math.round(905 * (densityMultiplier * 0.2 + 0.8));
+  const totalSensors = blocks.reduce((sum, b) => sum + b.activeSensors, 0);
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* 3-Zone Top Bar Contract */}
-      <Header
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        onOpenScenarioModal={() => setIsScenarioModalOpen(true)}
-      />
-
-      {/* Campus Context & Live Telemetry Strip */}
-      <section className="bg-slate-900/60 border-b border-slate-800/80 px-6 py-3">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold">
-              <Building2 className="w-4 h-4 text-cyan-400" />
-              <span>LNCT College, Bhopal</span>
+  const renderSidebarContent = () => (
+    <div className="flex flex-col h-full">
+      {/* Software Brand Header */}
+      <div className="h-16 px-4 border-b border-slate-800/90 flex items-center justify-between shrink-0">
+        <button
+          onClick={() => handleSelectNav('overview')}
+          className="flex items-center gap-2.5 text-left group"
+        >
+          <div className="w-8 h-8 rounded-lg bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 font-mono font-bold text-xs shrink-0">
+            DT
+          </div>
+          <div>
+            <div className="text-sm font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+              LNCT Digital Twin
             </div>
-            <span className="text-slate-600 hidden sm:inline" aria-hidden="true">|</span>
-            <div className="hidden sm:flex items-center gap-1.5 text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-slate-500" />
-              <span>Kalchuri Nagar, Raisen Road, Bhopal (MP)</span>
+            <div className="text-[10.5px] font-mono text-slate-400">
+              Smart Campus Console
             </div>
           </div>
+        </button>
 
-          <div className="flex items-center gap-4 text-xs font-mono">
-            <div className="hidden md:flex items-center gap-1.5">
-              <span className="text-slate-400">Active Students:</span>
-              <strong className="text-cyan-400 tabular-nums">{totalOccupancy.toLocaleString('en-IN')}</strong>
+        <button
+          onClick={() => setMobileMenuOpen(false)}
+          aria-label="Close navigation menu"
+          className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-md"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Navigation Groups */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        {NAV_GROUPS.map(group => (
+          <div key={group.title}>
+            <div className="px-2.5 mb-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">
+              {group.title}
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-slate-400">Campus Demand:</span>
-              <strong className="text-amber-400 tabular-nums">{totalDemandKw} kW</strong>
+            <div className="space-y-1">
+              {group.items.map(item => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => handleSelectNav(item.id)}
+                    className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition-colors text-left ${
+                      isActive
+                        ? 'bg-cyan-400/12 text-cyan-300 border border-cyan-500/30 font-semibold'
+                        : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 border border-transparent'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-cyan-400' : 'text-slate-500'}`} />
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
             </div>
-            <div className="hidden lg:flex items-center gap-1.5">
-              <span className="text-slate-400">Solar PV:</span>
-              <strong className="text-emerald-400 tabular-nums">{solarGenKw} kW</strong>
+          </div>
+        ))}
+      </nav>
+
+      {/* Minor Project Metadata Card */}
+      <div className="p-3 border-t border-slate-800/90 shrink-0">
+        <div className="p-3 rounded-lg bg-[#080C15] border border-slate-800/90 text-[11px]">
+          <div className="font-semibold text-slate-200 mb-0.5">B.Tech Minor Project</div>
+          <div className="text-slate-400 text-[10.5px] leading-snug mb-2">
+            LNCT Group, Raisen Road · RGPV Bhopal
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px] mb-2.5">
+            <div className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">
+              <span className="text-cyan-400 font-semibold">{blocks.length}</span> Buildings
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">
+              <span className="text-emerald-400 font-semibold">{LNCT_BRANCH_DIRECTORY.length}</span> Branches
+            </div>
+          </div>
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setIsScenarioModalOpen(true);
+            }}
+            className="w-full py-1.5 px-2.5 rounded-md bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-medium flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <Sliders className="w-3 h-3 text-cyan-400" />
+            <span>What-If Simulator</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#080C15] text-slate-100 flex font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+      {/* Desktop Persistent Sidebar Rail */}
+      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#0B111E] border-r border-slate-800/90 sticky top-0 h-screen">
+        {renderSidebarContent()}
+      </aside>
+
+      {/* Mobile Slide-Over Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 lg:hidden bg-slate-950/80 flex"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <div
+            className="w-64 bg-[#0B111E] border-r border-slate-800 h-full shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          >
+            {renderSidebarContent()}
+          </div>
+        </div>
+      )}
+
+      {/* Main Workspace Column */}
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+        <Header
+          activeTab={activeTab}
+          activeScenarioBadge={activeScenario.badge}
+          onOpenScenarioModal={() => setIsScenarioModalOpen(true)}
+          onToggleMobileMenu={() => setMobileMenuOpen(true)}
+        />
+
+        <main className="flex-1 w-full max-w-[1440px] mx-auto p-4 sm:p-6 flex flex-col gap-6">
+          {/* Overview & 3D Spatial Twin View */}
+          {activeTab === 'overview' && (
+            <>
+              {/* Executive 4-KPI Ribbon (Single-Elevation, Tabular Numerals) */}
+              <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                <div className="bg-[#0E1525] border border-slate-800/90 rounded-xl p-4">
+                  <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                    <span>Physical Campus Twin</span>
+                    <Building2 className="w-4 h-4 text-cyan-400" />
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-white font-mono tabular-nums">
+                      {blocks.length}
+                    </span>
+                    <span className="text-xs text-slate-400">
+                      Buildings · {LNCT_BRANCH_DIRECTORY.length} Branches
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-1 font-mono">
+                    {totalSensors} Active IoT Nodes · GPS Synced
+                  </div>
+                </div>
+
+                <div className="bg-[#0E1525] border border-slate-800/90 rounded-xl p-4">
+                  <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                    <span>Live Campus Footfall</span>
+                    <Users className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-white font-mono tabular-nums">
+                      {totalOccupancy.toLocaleString('en-IN')}
+                    </span>
+                    <span className="text-xs text-emerald-400 font-mono">
+                      {(densityMultiplier * 100).toFixed(0)}% Load
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-1">
+                    Sir CV Raman, LNCT Main, Aryabhatta &amp; Bus Stand
+                  </div>
+                </div>
+
+                <div className="bg-[#0E1525] border border-slate-800/90 rounded-xl p-4">
+                  <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                    <span>Microgrid Demand vs Solar</span>
+                    <Sun className="w-4 h-4 text-amber-400" />
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-amber-300 font-mono tabular-nums">
+                      {totalDemandKw} kW
+                    </span>
+                    <span className="text-xs text-emerald-400 font-mono tabular-nums">
+                      ({solarGenKw} kW PV)
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-1 font-mono">
+                    {Math.min(100, Math.round((solarGenKw / Math.max(1, totalDemandKw)) * 100))}% Rooftop Chhatt Solar Offset
+                  </div>
+                </div>
+
+                <div className="bg-[#0E1525] border border-slate-800/90 rounded-xl p-4">
+                  <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                    <span>Closed-Loop AI Status</span>
+                    <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-cyan-300 font-mono tabular-nums">
+                      {blocks.filter(b => b.relays.autoControl).length}/{blocks.length}
+                    </span>
+                    <span className="text-xs text-slate-400">Auto-Cutoff Active</span>
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-1 font-mono">
+                    DPDP Zero-PII · Ambient {ambientTempC.toFixed(1)}°C
+                  </div>
+                </div>
+              </section>
+
+              {/* Main 3D Spatial Campus Twin & Inspector */}
+              <CampusMapTwin
+                blocks={blocks}
+                selectedBlockId={selectedBlockId}
+                onSelectBlock={setSelectedBlockId}
+                onToggleRelay={handleToggleRelay}
+                densityMultiplier={densityMultiplier}
+                solarMultiplier={solarMultiplier}
+                ambientTempC={ambientTempC}
+              />
+            </>
+          )}
+
+          {activeTab === 'rgpv' && <RGPVAcademicPredictorView />}
+
+          {activeTab === 'energy' && (
+            <EnergyAnalyticsView
+              solarMultiplier={solarMultiplier}
+              gridAvailable={gridAvailable}
+              dgActive={dgActive}
+            />
+          )}
+
+          {activeTab === 'assets' && <AssetMonitoringView faultAssetId={faultAssetId} />}
+
+          {activeTab === 'density' && <StudentDensityView densityMultiplier={densityMultiplier} />}
+
+          {activeTab === 'datasets' && <DatasetsDownloadView />}
+
+          {activeTab === 'hardware' && (
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <h2 className="text-base font-semibold text-white">
+                    FastAPI Ingestion Bridge, ESP32 Firmware &amp; Minor Project Architecture
+                  </h2>
+                  <span className="text-xs text-slate-400">
+                    Test live sensor packets right now or review the 5-tier engineering workflow &amp; BOM for viva presentation
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 p-1 bg-[#0E1525] border border-slate-800 rounded-lg text-xs">
+                  <button
+                    onClick={() => setHardwareSubTab('simulator')}
+                    className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
+                      hardwareSubTab === 'simulator'
+                        ? 'bg-cyan-400 text-slate-950 font-semibold'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Live Sensor Simulator &amp; Code Bundle
+                  </button>
+                  <button
+                    onClick={() => setHardwareSubTab('blueprint')}
+                    className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
+                      hardwareSubTab === 'blueprint'
+                        ? 'bg-cyan-400 text-slate-950 font-semibold'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Step-by-Step Workflow &amp; Viva Guide
+                  </button>
+                </div>
+              </div>
+
+              {hardwareSubTab === 'simulator' ? (
+                <HardwareBridgeView
+                  blocks={blocks}
+                  packets={packets}
+                  onRefreshState={fetchTwinState}
+                />
+              ) : (
+                <EngineeringWorkflowGuide />
+              )}
+            </div>
+          )}
+        </main>
+
+        {/* Minimal Footer */}
+        <footer className="border-t border-slate-800/90 bg-[#0B111E] px-6 py-4 mt-auto">
+          <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <div>
+              <span>LNCT College, Bhopal · AI Digital Twin Smart Campus Minor Project</span>
+              <span className="mx-2 text-slate-600" aria-hidden="true">·</span>
+              <span>LNCT Campus, Raisen Road, Bhopal</span>
+            </div>
+            <div className="flex items-center gap-4">
               <button
-                onClick={() => setIsScenarioModalOpen(true)}
-                className="flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors"
+                onClick={() => setActiveTab('datasets')}
+                className="hover:text-cyan-300 transition-colors"
               >
-                <span>{activeScenario.badge}</span>
-                <ChevronRight className="w-3 h-3 text-cyan-400" />
+                CSV/JSON Datasets
+              </button>
+              <span className="text-slate-700" aria-hidden="true">·</span>
+              <button
+                onClick={() => {
+                  setActiveTab('hardware');
+                  setHardwareSubTab('blueprint');
+                }}
+                className="hover:text-cyan-300 transition-colors"
+              >
+                Viva Workflow Guide
               </button>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Main Workspace Viewport */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 flex flex-col">
-        {/* Mobile Navigation Tabs */}
-        <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-3 mb-4 border-b border-slate-800 text-xs">
-          {[
-            { id: 'map', label: '3D Campus' },
-            { id: 'rgpv', label: 'RGPV & Exams' },
-            { id: 'telemetry', label: 'Energy & Density' },
-            { id: 'datasets', label: 'Datasets' },
-            { id: 'hardware-guide', label: 'FastAPI & ESP32' }
-          ].map(t => (
-            <button
-              key={t.id}
-              onClick={() => setActiveTab(t.id as MainSectionTab)}
-              className={`px-3 py-1.5 rounded-lg whitespace-nowrap font-medium ${
-                activeTab === t.id ? 'bg-cyan-500 text-slate-950 font-semibold' : 'bg-slate-900 text-slate-300'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        {/* View Component Router */}
-        {activeTab === 'map' && (
-          <CampusMapTwin
-            blocks={blocks}
-            selectedBlockId={selectedBlockId}
-            onSelectBlock={setSelectedBlockId}
-            onToggleRelay={handleToggleRelay}
-            densityMultiplier={densityMultiplier}
-            solarMultiplier={solarMultiplier}
-            ambientTempC={ambientTempC}
-          />
-        )}
-
-        {activeTab === 'rgpv' && (
-          <RGPVAcademicPredictorView />
-        )}
-
-        {activeTab === 'telemetry' && (
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center justify-between flex-wrap gap-3">
-              <div>
-                <h2 className="text-lg font-semibold text-white">Campus Energy, Asset Health & Student Density</h2>
-                <span className="text-xs text-slate-400">550kWp rooftop solar microgrid, ISO 10816 vibration analytics, and ST-GCN crowd forecasting across 12 blocks</span>
-              </div>
-              <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg text-xs">
-                <button
-                  onClick={() => setTelemetrySubTab('energy')}
-                  className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                    telemetrySubTab === 'energy' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Energy & Solar
-                </button>
-                <button
-                  onClick={() => setTelemetrySubTab('assets')}
-                  className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                    telemetrySubTab === 'assets' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Asset Health
-                </button>
-                <button
-                  onClick={() => setTelemetrySubTab('density')}
-                  className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                    telemetrySubTab === 'density' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Student Density
-                </button>
-              </div>
-            </div>
-
-            {telemetrySubTab === 'energy' ? (
-              <EnergyAnalyticsView
-                solarMultiplier={solarMultiplier}
-                gridAvailable={gridAvailable}
-                dgActive={dgActive}
-              />
-            ) : telemetrySubTab === 'assets' ? (
-              <AssetMonitoringView faultAssetId={faultAssetId} />
-            ) : (
-              <StudentDensityView densityMultiplier={densityMultiplier} />
-            )}
-          </div>
-        )}
-
-        {activeTab === 'datasets' && (
-          <DatasetsDownloadView />
-        )}
-
-        {activeTab === 'hardware-guide' && (
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center justify-between flex-wrap gap-3">
-              <div>
-                <h2 className="text-lg font-semibold text-white">Software Stack, FastAPI & Hardware-Ready ESP32 Bridge</h2>
-                <span className="text-xs text-slate-400">Simulate live ESP32/Arduino packets now or download the complete Python FastAPI + AI bundle</span>
-              </div>
-              <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg text-xs">
-                <button
-                  onClick={() => setHardwareSubTab('simulator')}
-                  className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                    hardwareSubTab === 'simulator' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Live Sensor Simulator & FastAPI Bundle
-                </button>
-                <button
-                  onClick={() => setHardwareSubTab('blueprint')}
-                  className={`px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap ${
-                    hardwareSubTab === 'blueprint' ? 'bg-cyan-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Step-by-Step Workflow & Architecture
-                </button>
-              </div>
-            </div>
-
-            {hardwareSubTab === 'simulator' ? (
-              <HardwareBridgeView
-                blocks={blocks}
-                packets={packets}
-                onRefreshState={fetchTwinState}
-              />
-            ) : (
-              <EngineeringWorkflowGuide />
-            )}
-          </div>
-        )}
-      </main>
+        </footer>
+      </div>
 
       {/* Scenario Stress-Tester Modal */}
       <ScenarioSimulatorModal
@@ -308,42 +480,6 @@ export default function App() {
         onToggleDg={setDgActive}
         onResetToBaseline={handleResetToBaseline}
       />
-
-      {/* Footer */}
-      <footer className="border-t border-slate-800 bg-slate-950 px-6 py-5 mt-auto">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <div>
-            <span>© 2026 LNCT Group of Colleges, Bhopal</span>
-            <span className="mx-2" aria-hidden="true">·</span>
-            <span>AI Digital Twin Smart Campus Initiative</span>
-            <span className="mx-2" aria-hidden="true">·</span>
-            <span>Kalchuri Nagar, Raisen Road, Bhopal 462022</span>
-          </div>
-
-          <div className="flex items-center gap-4 text-slate-400">
-            <button
-              onClick={() => setActiveTab('datasets')}
-              className="hover:text-slate-200 transition-colors"
-            >
-              CSV/JSON Datasets
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              onClick={() => { setActiveTab('hardware-guide'); setHardwareSubTab('simulator'); }}
-              className="hover:text-slate-200 transition-colors"
-            >
-              FastAPI & ESP32 Code
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              onClick={() => setIsScenarioModalOpen(true)}
-              className="hover:text-cyan-400 transition-colors font-mono"
-            >
-              {activeScenario.title}
-            </button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

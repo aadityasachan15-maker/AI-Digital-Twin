@@ -177,7 +177,7 @@ export const AssetMonitoringView: React.FC<AssetMonitoringViewProps> = ({ faultA
                         ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/60'
                         : asset.failureRisk === 'moderate'
                         ? 'bg-amber-950/80 text-amber-400 border border-amber-800/60'
-                        : 'bg-rose-950/80 text-rose-400 border border-rose-800/60 animate-pulse'
+                        : 'bg-rose-950/80 text-rose-400 border border-rose-800/60'
                     }`}>
                       {asset.failureRisk.toUpperCase()} RISK
                     </span>

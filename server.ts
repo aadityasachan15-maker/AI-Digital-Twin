@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   LNCT_CAMPUS_BLOCKS,
+  LNCT_BRANCH_DIRECTORY,
   LNCT_DISTANCE_MATRIX,
   LNCT_RGPV_TIMETABLE_DATA,
   LNCT_RGPV_PAPER_PREDICTIONS,
@@ -105,7 +106,7 @@ async function startServer() {
     res.json({
       status: 'online',
       service: 'LNCT Bhopal Raisen Road AI Digital Twin Engine',
-      campus: 'Kalchuri Nagar, Raisen Road, Bhopal (MP)',
+      campus: 'LNCT Campus, Raisen Road, Bhopal (MP)',
       blocks_monitored: liveBlocks.length,
       hardware_bridge: 'ESP32 / Arduino HTTP + MQTT Ready',
       timestamp: new Date().toISOString()
@@ -271,6 +272,16 @@ async function startServer() {
       university: 'RGPV Bhopal',
       scheme: 'RGPV 2026 Syllabus vs Previous Year Comparison',
       predictions: LNCT_RGPV_PAPER_PREDICTIONS
+    });
+  });
+
+  app.get('/api/v1/branches', (_req: Request, res: Response) => {
+    res.json({
+      campus: 'LNCT Bhopal Raisen Road',
+      note: 'Academic branches are strictly separated from physical campus buildings.',
+      total_physical_buildings: liveBlocks.length,
+      total_academic_branches: LNCT_BRANCH_DIRECTORY.length,
+      branches: LNCT_BRANCH_DIRECTORY
     });
   });
 

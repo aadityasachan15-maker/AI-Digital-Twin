@@ -330,7 +330,7 @@ export const EnergyAnalyticsView: React.FC<EnergyAnalyticsViewProps> = ({
             <strong>Optimal Pre-Cooling Window:</strong> 10:15 AM - 11:30 AM
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
-            Utilizes surplus solar curve from Block A & Auditorium arrays to pre-cool Kalchuri Auditorium by 2.2°C, shaving 48 kVA off the 02:00 PM peak MPEB demand penalty tier.
+            Utilizes surplus rooftop solar from LNCT Main &amp; Sir CV Raman Block arrays to pre-cool Aryabhatta Auditorium (behind LNCT Bus Stand) by 2.2°C, shaving 48 kVA off the 02:00 PM peak MPEB demand penalty tier.
           </p>
         </div>
 

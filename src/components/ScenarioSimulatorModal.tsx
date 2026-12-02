@@ -236,7 +236,7 @@ export const ScenarioSimulatorModal: React.FC<ScenarioSimulatorModalProps> = ({
         {/* Modal Footer */}
         <div className="px-6 py-3 border-t border-slate-800 bg-slate-950 flex items-center justify-between">
           <span className="text-[11px] text-slate-400">
-            All parameters propagate to the 2.5D Digital Twin, Asset Matrix & Energy Balance in real time.
+            All parameters propagate to the 3D Digital Twin, Asset Matrix &amp; Energy Balance in real time.
           </span>
           <button
             onClick={onClose}

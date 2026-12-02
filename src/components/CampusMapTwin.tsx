@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { CampusBlock, CampusBlockId } from '../types/campus';
 import {
   LNCT_ALL_ROOM_SECTIONS,
+  LNCT_BRANCH_DIRECTORY,
   LNCT_DISTANCE_MATRIX,
   getInterBuildingDistance
 } from '../data/lnctCampusData';
@@ -88,6 +89,8 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
   const availableFloors: ('G' | 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'Roof')[] =
     selectedBlock.floors >= 6
       ? ['G', 'F1', 'F2', 'F3', 'F4', 'F5', 'Roof']
+      : selectedBlock.floors >= 4
+      ? ['G', 'F1', 'F2', 'F3', 'Roof']
       : selectedBlock.hasRoofChhatt
       ? ['G', 'Roof']
       : ['G'];
@@ -95,13 +98,13 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
   return (
     <div className="flex flex-col lg:flex-row gap-6">
       {/* Main 3D / Geospatial Viewport Column */}
-      <div className="flex-1 bg-slate-900/90 border border-slate-800 rounded-xl p-5 flex flex-col shadow-2xl">
+      <div className="flex-1 bg-[#0E1525] border border-slate-800/90 rounded-xl p-5 flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <span className="font-semibold text-slate-200">LNCT Bhopal Raisen Road Campus</span>
               <span aria-hidden="true">·</span>
-              <span>12 Blocks (6 Floors + Chhatt · 10 Sections/Floor)</span>
+              <span>{blocks.length} Physical Buildings · {LNCT_BRANCH_DIRECTORY.length} Academic Branches</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono text-cyan-400 tabular-nums">
                 {selectedBlock.gps.lat.toFixed(5)}° N, {selectedBlock.gps.lng.toFixed(5)}° E
@@ -238,7 +241,7 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
                   LNCT Bhopal Raisen Road Satellite Footprint & Distance Matrix
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  All 12 LNCT blocks mapped with GPS Lat/Long, floors (G to F5 + Chhatt), branches, and walking distances.
+                  Strict separation: {blocks.length} Physical Buildings/Blocks (including Aryabhatta Auditorium behind LNCT Bus Stand &amp; Sir CV Raman Block) vs. {LNCT_BRANCH_DIRECTORY.length} Academic Branches (ME, EE, EX only in LNCT Main · CSE-CY only in LNCT&amp;S · No AIDS in LNCT&amp;S).
                 </p>
               </div>
               <a
@@ -252,12 +255,12 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
               </a>
             </div>
 
-            <div className="overflow-x-auto border border-slate-800 rounded-lg max-h-[240px]">
+            <div className="overflow-x-auto border border-slate-800 rounded-lg max-h-[220px]">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-slate-950 text-slate-400 sticky top-0 border-b border-slate-800">
                   <tr>
-                    <th className="py-2 px-3">Code & Building</th>
-                    <th className="py-2 px-3">Branches Hosted</th>
+                    <th className="py-2 px-3">Code & Physical Building</th>
+                    <th className="py-2 px-3">Branches Hosted Inside</th>
                     <th className="py-2 px-3 text-right">Floors</th>
                     <th className="py-2 px-3 text-right">Area (m²)</th>
                     <th className="py-2 px-3 text-right">Dist. from Gate</th>
@@ -279,7 +282,7 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
                           <span className="font-mono text-cyan-400 mr-2">{b.code}</span>
                           {b.name}
                         </td>
-                        <td className="py-2 px-3 font-sans text-[11px] text-slate-400 max-w-[240px] truncate">
+                        <td className="py-2 px-3 font-sans text-[11px] text-slate-400 max-w-[260px] truncate">
                           {b.branches.join(', ')}
                         </td>
                         <td className="py-2 px-3 text-right tabular-nums">
@@ -296,9 +299,41 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
 
             <div>
               <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                Academic Branches Directory (Not Buildings — Mapped to Host Blocks)
+              </h4>
+              <div className="overflow-x-auto border border-slate-800 rounded-lg max-h-[190px]">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead className="bg-slate-950 text-slate-400 sticky top-0 border-b border-slate-800">
+                    <tr>
+                      <th className="py-2 px-3">Branch</th>
+                      <th className="py-2 px-3">Physical Building(s)</th>
+                      <th className="py-2 px-3">Campus Exclusivity Rule</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60">
+                    {LNCT_BRANCH_DIRECTORY.map(br => (
+                      <tr
+                        key={br.branchCode}
+                        onClick={() => onSelectBlock(br.hostedBuildingIds[0])}
+                        className="hover:bg-slate-800/50 cursor-pointer text-slate-300"
+                      >
+                        <td className="py-1.5 px-3 font-mono font-semibold text-cyan-300 whitespace-nowrap">
+                          {br.branchCode}
+                        </td>
+                        <td className="py-1.5 px-3 text-slate-200">{br.hostedBuildingNames}</td>
+                        <td className="py-1.5 px-3 text-amber-300 text-[11px]">{br.exclusivityRule}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
                 Inter-Building Walking Distance Matrix ({LNCT_DISTANCE_MATRIX.length} Campus Routes)
               </h4>
-              <div className="overflow-x-auto border border-slate-800 rounded-lg max-h-[210px]">
+              <div className="overflow-x-auto border border-slate-800 rounded-lg max-h-[190px]">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-slate-950 text-slate-400 sticky top-0 border-b border-slate-800">
                     <tr>
@@ -359,7 +394,7 @@ export const CampusMapTwin: React.FC<CampusMapTwinProps> = ({
       </div>
 
       {/* Selected Block Inspector + 6-Floor 10-Section Matrix + Relays */}
-      <div className="w-full lg:w-92 bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between shadow-xl">
+      <div className="w-full lg:w-96 bg-[#0E1525] border border-slate-800/90 rounded-xl p-5 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
             <div>
